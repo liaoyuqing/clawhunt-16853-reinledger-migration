@@ -1,0 +1,78 @@
+{
+ "allowed": 5,
+ "cases": [
+  {
+   "action": "claim:register",
+   "allow": true,
+   "code": null,
+   "good": true,
+   "org_id": "CED-01"
+  },
+  {
+   "action": "claim:register",
+   "allow": true,
+   "code": null,
+   "good": true,
+   "org_id": "CED-02"
+  },
+  {
+   "action": "net:settle",
+   "allow": true,
+   "code": null,
+   "good": true,
+   "org_id": "RE-01"
+  },
+  {
+   "action": "treaty:amend",
+   "allow": true,
+   "code": null,
+   "good": true,
+   "org_id": "BRK-01"
+  },
+  {
+   "action": "dispute:award",
+   "allow": true,
+   "code": null,
+   "good": true,
+   "org_id": "ARB-01"
+  },
+  {
+   "action": "claim:register",
+   "allow": false,
+   "code": "ORG_TREATY_DENIED",
+   "good": true,
+   "org_id": "CED-01"
+  },
+  {
+   "action": "net:settle",
+   "allow": false,
+   "code": "ORG_INACTIVE",
+   "good": true,
+   "org_id": "RE-02"
+  },
+  {
+   "action": "claim:register",
+   "allow": false,
+   "code": "ORG_INACTIVE",
+   "good": true,
+   "org_id": "CED-03"
+  },
+  {
+   "action": "claim:register",
+   "allow": false,
+   "code": "ORG_CERT_EXPIRED",
+   "good": true,
+   "org_id": "CED-02"
+  },
+  {
+   "action": "claim:register",
+   "allow": false,
+   "code": "ORG_ROLE_DENIED",
+   "good": true,
+   "org_id": "BRK-01"
+  }
+ ],
+ "denied": 5,
+ "ok": true,
+ "wrong": 0
+}

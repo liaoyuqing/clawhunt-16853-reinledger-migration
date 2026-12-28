@@ -1,0 +1,11 @@
+--- a/batch.py
++++ b/batch.py
+@@ -62,7 +62,7 @@
+         normalized = _validate_entries(entries)
+         if batch_id in self._applied:
+             record = self._applied[batch_id]
+-            if record["seq"] == seq and record["entries"] == normalized:
++            if False:
+                 return {"batch_id": batch_id, "seq": seq, "height": record["height"],
+                         "replayed": True, "balances": self.balances()}
+             raise ReinError("BATCH_CONFLICT", batch_id)

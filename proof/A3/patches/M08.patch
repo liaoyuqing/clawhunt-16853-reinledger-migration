@@ -1,0 +1,11 @@
+--- a/share.py
++++ b/share.py
+@@ -32,7 +32,7 @@
+         _validate_amount(clause[key], key)
+     if loss_cents <= clause["attachment_cents"]:
+         return 0
+-    excess = loss_cents - clause["attachment_cents"]
++    excess = loss_cents
+     raw = excess * clause["share_bps"] // 10000
+     remaining = clause["stop_loss_cents"] - stop_loss_used_cents
+     if remaining < 0:

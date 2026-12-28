@@ -1,0 +1,3 @@
+# mutant M25 suite=Suite08Dispute file=dispute.py note=second arbitration award allowed
+SUITE Suite08Dispute FAIL
+REIN_SUITES passed=0/1

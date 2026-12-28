@@ -1,0 +1,11 @@
+{
+ "chain_ok": true,
+ "entries": 55,
+ "legacy_hash": "dba2b7afb8aa7a12e64009038209d7ca630801c4c593205b5cf209558c54c46c",
+ "merkle_ok": true,
+ "merkle_root": "b93f9b3b2790f06af0f4a6102b3d4ba511507ec9afcad322d603022667259cdd",
+ "ok": true,
+ "seed": 20261228,
+ "seed_hash": "a4f3d286c41d8cd018870fafd180a667c30ee432de52c4c5e4615c6c662b5b8d",
+ "txs": 55
+}

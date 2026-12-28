@@ -1,0 +1,351 @@
+{
+ "caught": 34,
+ "escaped": 0,
+ "finished_utc": "2026-12-28T09:53:16.045321+00:00",
+ "hang": 0,
+ "invalid": 0,
+ "mutants": [
+  {
+   "detail": "",
+   "elapsed_sec": 0.7468,
+   "exit_code": 1,
+   "file": "orgs.py",
+   "id": "M01",
+   "note": "org status check removed",
+   "status": "caught",
+   "suite": "Suite01Org"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.6947,
+   "exit_code": 1,
+   "file": "orgs.py",
+   "id": "M02",
+   "note": "treaty partition check removed",
+   "status": "caught",
+   "suite": "Suite01Org"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.7175,
+   "exit_code": 1,
+   "file": "orgs.py",
+   "id": "M03",
+   "note": "certificate expiry boundary becomes exclusive",
+   "status": "caught",
+   "suite": "Suite01Org"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.9903,
+   "exit_code": 1,
+   "file": "treaty.py",
+   "id": "M04",
+   "note": "amend mutates previous clause in place",
+   "status": "caught",
+   "suite": "Suite02Treaty"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.4717,
+   "exit_code": 1,
+   "file": "treaty.py",
+   "id": "M05",
+   "note": "version gap accepted",
+   "status": "caught",
+   "suite": "Suite02Treaty"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.669,
+   "exit_code": 1,
+   "file": "treaty.py",
+   "id": "M06",
+   "note": "unknown amendment field accepted",
+   "status": "caught",
+   "suite": "Suite02Treaty"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.6339,
+   "exit_code": 1,
+   "file": "share.py",
+   "id": "M07",
+   "note": "premium share floors instead of half-up",
+   "status": "caught",
+   "suite": "Suite03Share"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.5446,
+   "exit_code": 1,
+   "file": "share.py",
+   "id": "M08",
+   "note": "attachment not subtracted",
+   "status": "caught",
+   "suite": "Suite03Share"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.6874,
+   "exit_code": 1,
+   "file": "share.py",
+   "id": "M09",
+   "note": "aggregate stop-loss cap ignored",
+   "status": "caught",
+   "suite": "Suite03Share"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.2533,
+   "exit_code": 1,
+   "file": "share.py",
+   "id": "M10",
+   "note": "share bps range validation removed",
+   "status": "caught",
+   "suite": "Suite03Share"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.9331,
+   "exit_code": 1,
+   "file": "claims.py",
+   "id": "M11",
+   "note": "duplicate report number accepted",
+   "status": "caught",
+   "suite": "Suite04Claims"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 4.6518,
+   "exit_code": 1,
+   "file": "claims.py",
+   "id": "M12",
+   "note": "forward state skip allowed",
+   "status": "caught",
+   "suite": "Suite04Claims"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.5143,
+   "exit_code": 1,
+   "file": "claims.py",
+   "id": "M13",
+   "note": "backward state transition allowed",
+   "status": "caught",
+   "suite": "Suite04Claims"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.8043,
+   "exit_code": 1,
+   "file": "reserve.py",
+   "id": "M14",
+   "note": "aging bucket boundary shifted",
+   "status": "caught",
+   "suite": "Suite05Reserve"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.6579,
+   "exit_code": 1,
+   "file": "reserve.py",
+   "id": "M15",
+   "note": "off-chain vouchers counted",
+   "status": "caught",
+   "suite": "Suite05Reserve"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.1965,
+   "exit_code": 1,
+   "file": "reserve.py",
+   "id": "M16",
+   "note": "exact full reversal rejected",
+   "status": "caught",
+   "suite": "Suite05Reserve"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.4379,
+   "exit_code": 1,
+   "file": "net.py",
+   "id": "M17",
+   "note": "fee rounded up instead of down",
+   "status": "caught",
+   "suite": "Suite06Net"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.3708,
+   "exit_code": 1,
+   "file": "net.py",
+   "id": "M18",
+   "note": "deposit sign flipped",
+   "status": "caught",
+   "suite": "Suite06Net"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 6.196,
+   "exit_code": 1,
+   "file": "net.py",
+   "id": "M19",
+   "note": "nil net reported as receivable",
+   "status": "caught",
+   "suite": "Suite06Net"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 2.2976,
+   "exit_code": 1,
+   "file": "recon.py",
+   "id": "M20",
+   "note": "duplicate reconciliation keys accepted",
+   "status": "caught",
+   "suite": "Suite07Recon"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.259,
+   "exit_code": 1,
+   "file": "recon.py",
+   "id": "M21",
+   "note": "matched condition loosened to two-way agreement",
+   "status": "caught",
+   "suite": "Suite07Recon"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.2387,
+   "exit_code": 1,
+   "file": "recon.py",
+   "id": "M22",
+   "note": "missing bank classified as incomplete",
+   "status": "caught",
+   "suite": "Suite07Recon"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 3.4013,
+   "exit_code": 1,
+   "file": "recon.py",
+   "id": "M23",
+   "note": "parked amount sign reversed",
+   "status": "caught",
+   "suite": "Suite07Recon"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.15,
+   "exit_code": 1,
+   "file": "dispute.py",
+   "id": "M24",
+   "note": "frozen recovery may settle",
+   "status": "caught",
+   "suite": "Suite08Dispute"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.7419,
+   "exit_code": 1,
+   "file": "dispute.py",
+   "id": "M25",
+   "note": "second arbitration award allowed",
+   "status": "caught",
+   "suite": "Suite08Dispute"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.0945,
+   "exit_code": 1,
+   "file": "dispute.py",
+   "id": "M26",
+   "note": "evidence hash check disabled",
+   "status": "caught",
+   "suite": "Suite08Dispute"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.2897,
+   "exit_code": 1,
+   "file": "batch.py",
+   "id": "M27",
+   "note": "idempotent replay branch disabled",
+   "status": "caught",
+   "suite": "Suite09Batch"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.2789,
+   "exit_code": 1,
+   "file": "batch.py",
+   "id": "M28",
+   "note": "batch conflict raise turned into pass",
+   "status": "caught",
+   "suite": "Suite09Batch"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 1.0112,
+   "exit_code": 1,
+   "file": "batch.py",
+   "id": "M29",
+   "note": "deep reorg rollback allowed",
+   "status": "caught",
+   "suite": "Suite09Batch"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.6925,
+   "exit_code": 1,
+   "file": "batch.py",
+   "id": "M30",
+   "note": "rolled-back batch ids stay applied",
+   "status": "caught",
+   "suite": "Suite09Batch"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.9462,
+   "exit_code": 1,
+   "file": "common.py",
+   "id": "M31",
+   "note": "camelCase conversion loses capitalisation",
+   "status": "caught",
+   "suite": "Suite10Migration"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.6626,
+   "exit_code": 1,
+   "file": "migration.py",
+   "id": "M32",
+   "note": "voucher signature verification skipped",
+   "status": "caught",
+   "suite": "Suite10Migration"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.7258,
+   "exit_code": 1,
+   "file": "migration.py",
+   "id": "M33",
+   "note": "negative intermediate balance not reported",
+   "status": "caught",
+   "suite": "Suite10Migration"
+  },
+  {
+   "detail": "",
+   "elapsed_sec": 0.6218,
+   "exit_code": 1,
+   "file": "migration.py",
+   "id": "M34",
+   "note": "dual-run migrated side reduced to legacy results",
+   "status": "caught",
+   "suite": "Suite10Migration"
+  }
+ ],
+ "started_utc": "2026-12-28T09:51:40.318256+00:00",
+ "valid": 34
+}

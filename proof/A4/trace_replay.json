@@ -1,0 +1,47 @@
+{
+ "all_exit_zero": true,
+ "first_pass_hashes": {
+  "audit": "5aee66d3e00cc7ebdc9aefce3b6f778493c7ab3b8410cd0b80c66658bf618434",
+  "claims": "3fda0a8361b56bb00681251b9b9df03588b2e4ff7a48e2b8a5f5bcedada7b3c9",
+  "cutover": "353d10d039d997a1c7dde9900f9c66c49c7418a9cd73bd1f39ac493d2e6be922",
+  "dispute": "95ee27f92265e1529683b630127d1bc0e90055e3cb52f321d8edc9ab07dc1e1b",
+  "legacy-freeze": "0645452172ddbd5d85e5fc91ea4450e19642be38b5e4c044ff12c9ab4ac74a73",
+  "net": "793125e7f2a4485345d191d8de8b3e4006fdaa8b8772f1b269421057421f90ad",
+  "org": "444f52aa09fbf572a48a238e77f4432d27adf46c3b105afdd879fcfdb1fbf655",
+  "recon": "52c7f771733f68e29331a53e76901b272f3d0d96cfe7fe31f2af689a060f89db",
+  "recovery": "8b6bcfed29338b228b0687e872ecf258cc81f761d93b4a1d39f51ba4c3973189",
+  "treaty": "67206faeca8a8d787b51d61fec38f798c2503e450e6e9a208b753de77a49660f"
+ },
+ "gate": "A4-trace",
+ "ok": true,
+ "order": [
+  "legacy-freeze",
+  "org",
+  "treaty",
+  "claims",
+  "recovery",
+  "dispute",
+  "net",
+  "recon",
+  "audit",
+  "cutover"
+ ],
+ "records_path": "plan/trace.jsonl",
+ "replay_equals": true,
+ "second_pass_hashes": {
+  "audit": "5aee66d3e00cc7ebdc9aefce3b6f778493c7ab3b8410cd0b80c66658bf618434",
+  "claims": "3fda0a8361b56bb00681251b9b9df03588b2e4ff7a48e2b8a5f5bcedada7b3c9",
+  "cutover": "353d10d039d997a1c7dde9900f9c66c49c7418a9cd73bd1f39ac493d2e6be922",
+  "dispute": "95ee27f92265e1529683b630127d1bc0e90055e3cb52f321d8edc9ab07dc1e1b",
+  "legacy-freeze": "0645452172ddbd5d85e5fc91ea4450e19642be38b5e4c044ff12c9ab4ac74a73",
+  "net": "793125e7f2a4485345d191d8de8b3e4006fdaa8b8772f1b269421057421f90ad",
+  "org": "444f52aa09fbf572a48a238e77f4432d27adf46c3b105afdd879fcfdb1fbf655",
+  "recon": "52c7f771733f68e29331a53e76901b272f3d0d96cfe7fe31f2af689a060f89db",
+  "recovery": "8b6bcfed29338b228b0687e872ecf258cc81f761d93b4a1d39f51ba4c3973189",
+  "treaty": "67206faeca8a8d787b51d61fec38f798c2503e450e6e9a208b753de77a49660f"
+ },
+ "steps": 10,
+ "tokens_per_step": 0,
+ "wait_ms_total_first": 1648.84,
+ "wait_ms_total_second": 1628.3
+}

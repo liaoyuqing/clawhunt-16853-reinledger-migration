@@ -1,0 +1,7 @@
+{
+ "back_code": "CLAIM_BAD_TRANSITION",
+ "claims": 10,
+ "dup_code": "CLAIM_DUPLICATE_REPORT_NO",
+ "ok": true,
+ "skip_code": "CLAIM_BAD_TRANSITION"
+}

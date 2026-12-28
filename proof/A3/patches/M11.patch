@@ -1,0 +1,11 @@
+--- a/claims.py
++++ b/claims.py
+@@ -23,7 +23,7 @@
+         if claim_id in self._claims:
+             raise ReinError("CLAIM_DUPLICATE_ID", claim_id)
+         report_no = claim["report_no"]
+-        if report_no in self._report_index:
++        if False:
+             raise ReinError("CLAIM_DUPLICATE_REPORT_NO", report_no)
+         record = dict(claim)
+         record["state"] = "REGISTERED"

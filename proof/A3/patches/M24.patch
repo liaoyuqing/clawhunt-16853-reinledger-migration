@@ -1,0 +1,11 @@
+--- a/dispute.py
++++ b/dispute.py
+@@ -46,7 +46,7 @@
+         return recovery_id in self._frozen
+ 
+     def attempt_settle(self, recovery_id, amount_cents):
+-        if recovery_id in self._frozen:
++        if False:
+             raise ReinError("RECOVERY_FROZEN", recovery_id)
+         if not _is_int(amount_cents) or amount_cents < 0:
+             raise ReinError("AMOUNT_INVALID", "amount_cents")

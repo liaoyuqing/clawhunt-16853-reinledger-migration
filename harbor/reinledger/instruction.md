@@ -1,0 +1,82 @@
+# ReinLedger: migrate a treaty-settlement chain from Sawtooth to Corda (synthetic benchmark task)
+
+## Scenario
+
+`/app` holds a frozen snapshot of **ReinLedger**, a fictional reinsurance treaty-settlement consortium chain. The legacy side is a Sawtooth 1.2 style key/value state store (`legacy/chain_kv.json`) with Python transaction processors (`legacy/processors/`): `treatyd` (treaty clauses), `claimd` (claims), `netd` (recoveries, vouchers, net settlement). The target side is a Corda 4.11 model: Corda state classes and flows under `corda/`. All data is synthetic (seed 20261228, see `seed/gen_seed.py` and `seed/seed.json`); no real insurer, policy, money, voucher or personal data exists here.
+
+Your job is to implement the migration and settlement engine as the Python package `/app/reinledger` (stdlib only, Python 3.11+), so that legacy treaty clauses, claims, recovery states and vouchers are mapped entry by entry into Corda flows and a target ledger, with per-entry balance checks, dual-run reconciliation and a read-only legacy chain. The same engine is graded on the settlement invariants that the migration must preserve: organisation admission, append-only treaty versions, share allocation, claim uniqueness and forward-only states, reserve accrual/reversal, net recovery, three-way reconciliation, dispute freeze/arbitration and batch idempotency/reorg rollback.
+
+Do **not** edit anything under `/app/legacy`, `/app/seed`, `/app/corda`, `/app/tools`; the legacy snapshot must stay byte-identical. Do not use network access. Write only inside `/app/reinledger` (and an optional output directory passed to `migrate`).
+
+## Package layout and error contract
+
+Implement modules `reinledger/orgs.py`, `treaty.py`, `share.py`, `claims.py`, `reserve.py`, `net.py`, `recon.py`, `dispute.py`, `batch.py`, `migration.py`, `common.py`. `reinledger/__init__.py` defines:
+
+```python
+class ReinError(Exception):
+    def __init__(self, code, detail=""):
+        super().__init__(code)
+        self.code = code; self.detail = str(detail)
+```
+
+Every validation failure below raises `ReinError` with the listed stable `code`. `common.canonical_json(obj)` is `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`; `common.canonical_hash(obj)` is the hex SHA-256 of its UTF-8 bytes. Integer helpers must reject `bool` and non-`int` values.
+
+## 1. `orgs.py` - organisation admission
+
+`ROLE_ACTIONS = {"cedent": {"claim:register","claim:assess","recovery:book","dispute:open","migrate:run"}, "reinsurer": {"claim:assess","net:settle","dispute:award","voucher:upgrade"}, "broker": {"treaty:create","treaty:amend","recovery:book"}, "arbiter": {"dispute:award","voucher:upgrade","migrate:run"}}`.
+`admit(registry, org_id, action, treaty_id, as_of_seq) -> True`: registry maps org id to `{"role","status","cert_expires_seq","treaties"}`. Check in order: unknown org -> `ORG_UNKNOWN`; `status != "active"` -> `ORG_INACTIVE`; action not allowed for role -> `ORG_ROLE_DENIED`; `treaty_id` not in the org treaty partition -> `ORG_TREATY_DENIED`; `as_of_seq > cert_expires_seq` -> `ORG_CERT_EXPIRED` (equality is still valid).
+
+## 2. `treaty.py` - frozen clause versions
+
+`REQUIRED = ("share_bps","limit_cents","attachment_cents","stop_loss_cents")`. `TreatyBook()` methods:
+- `freeze(treaty_id, version, clause) -> version`: clause must be a dict with all four keys (else `TREATY_BAD_CLAUSE`); `share_bps` int in 0..10000 (else `SHARE_BPS_INVALID`); the three amount fields ints >= 0 (else `AMOUNT_INVALID`). Versions start at 1 and must be the previous version + 1; a gap is `TREATY_VERSION_GAP`, an existing version is `TREATY_VERSION_EXISTS`. Never mutate the caller clause.
+- `amend(treaty_id, patch) -> new_version`: unknown treaty `TREATY_UNKNOWN`; keys outside the four required -> `TREATY_BAD_FIELD`; the new version is last+1 with patch merged over a **copy** of the previous clause; earlier versions stay byte-for-byte unchanged.
+- `get(treaty_id, version=None) -> {"treaty_id","version","clause","parent_hash","record_hash"}` (latest when version is None); unknown -> `TREATY_UNKNOWN`. Each record hash is `canonical_hash(record_without_record_hash)`; `parent_hash` is `"GENESIS"` for v1 and the previous `record_hash` afterwards. Returned records/clauses are deep copies.
+- `versions(treaty_id) -> [ints]`; `lineage(treaty_id) -> [records]` (same copy semantics).
+
+## 3. `share.py` - cession maths in integer cents
+
+`premium_share(premium_cents, share_bps) = (premium_cents * share_bps + 5000) // 10000` (half-up). `claim_recovery(loss_cents, clause, stop_loss_used_cents=0)`: if `loss_cents <= attachment_cents` return 0; `excess = loss_cents - attachment_cents`; `raw = excess * share_bps // 10000` (floor); `remaining = max(0, stop_loss_cents - stop_loss_used_cents)`; return `min(raw, limit_cents, remaining)`. Validate amounts int >= 0 (`AMOUNT_INVALID`) and bps int 0..10000 (`SHARE_BPS_INVALID`).
+
+## 4. `claims.py` - claim registry and state machine
+
+`STATES = ("REGISTERED","ASSESSING","APPROVED","SETTLED")`. `ClaimBook()`: `register(claim) -> record copy` requires `claim_id, report_no, treaty_id, loss_cents` (`CLAIM_BAD_RECORD` if missing), `loss_cents` int >= 0 (`AMOUNT_INVALID`), unique `claim_id` (`CLAIM_DUPLICATE_ID`) and unique `report_no` (`CLAIM_DUPLICATE_REPORT_NO`); the record gets `"state": "REGISTERED"`. `get(claim_id)`, `by_report_no(report_no) -> claim_id`, `count()`. `transition(claim_id, new_state) -> record copy`: unknown claim `CLAIM_UNKNOWN`, unknown state `CLAIM_UNKNOWN_STATE`, and only the immediately next state in `STATES` is allowed (`CLAIM_BAD_TRANSITION` for skips, repeats and backward moves). Records returned are copies.
+
+## 5. `reserve.py` - aging reserves and reversals
+
+`aging_bps(age_days)`: negative/non-int -> `RESERVE_BAD_AGE`; `<=30 -> 10000`, `<=90 -> 8000`, `<=180 -> 6000`, otherwise 4000. `accrue_reserve(loss_cents, vouchers, age_days) -> {"reserve_cents","outstanding_cents","bps","applied_vouchers"}`: only vouchers with `on_chain is True` reduce the outstanding amount (their `amount_cents` are summed; invalid amounts -> `AMOUNT_INVALID`); `outstanding = max(0, loss_cents - paid)`; `reserve_cents = outstanding * bps // 10000` (floor); `applied_vouchers` is the sorted list of applied `voucher_id`s. `reverse_reserve(accrual, amount_cents, reason) -> new dict`: `amount_cents` int > 0 (else `RESERVE_BAD_AMOUNT`), non-blank string reason (else `RESERVE_BAD_REASON`); `reversed_cents + amount_cents > reserve_cents` -> `RESERVE_OVER_REVERSE`. The input must not be mutated; the result keeps `reserve_cents`, `reversed_cents`, `remaining_cents`, `seq` (1-based) and `history` (list of `{"seq","amount_cents","reason","remaining_cents"}` appended in order).
+
+## 6. `net.py` - net recovery
+
+`fee_amount(recovery_cents, fee_bps)`: amounts int >= 0 (`AMOUNT_INVALID`), fee_bps int 0..10000 (`NET_FEE_INVALID`); returns `recovery_cents * fee_bps // 10000`. `net_recovery(recovery_cents, arrears_cents, deposit_cents, fee_bps=0) -> {"fee_cents","net_cents","abs_cents","direction"}` with `net = recovery - fee - arrears - deposit`; `direction` is `"RECEIVABLE"` if net > 0, `"PAYABLE"` if net < 0, `"NIL"` if net == 0; `abs_cents = abs(net)`; validate all amounts (`AMOUNT_INVALID`).
+
+## 7. `recon.py` - three-way reconciliation
+
+Lines are `{"key": str, "amount_cents": int}`; non-int amount -> `AMOUNT_INVALID`; duplicate key within one source -> `RECON_DUPLICATE_KEY`. `reconcile(policy_lines, ledger_lines, bank_lines) -> {"matched","differences","parked_cents"}`. Iterate the sorted union of keys. A key is matched only when all three sources contain it with equal amounts. Otherwise classify: policy+ledger present, bank absent -> `MISSING_BANK`; policy+bank present, ledger absent -> `MISSING_LEDGER`; ledger+bank present, policy absent -> `MISSING_POLICY`; otherwise any missing -> `INCOMPLETE`; all present: policy==ledger -> `BANK_DIFF`, policy==bank -> `LEDGER_DIFF`, ledger==bank -> `POLICY_DIFF`, else `TRIPLE_DIFF`. Each difference is `{"key","policy_cents","ledger_cents","bank_cents","kind","parked_cents"}` with missing values `None` and `parked_cents = (policy or 0) - (bank or 0)`; `parked_cents` (top level) is the sum of absolute parked amounts.
+
+## 8. `dispute.py` - freeze, arbitration, evidence chain
+
+`DisputeBook()` keeps a hash-linked ledger (`prev_hash` starts `"GENESIS"`, `entry_hash = canonical_hash(entry without entry_hash)`). Methods: `open(dispute_id, recovery_id, reason, original_amount_cents) -> entry`: duplicate dispute `DISPUTE_EXISTS`, blank reason `DISPUTE_BAD_REASON`, bad amount `AMOUNT_INVALID`, recovery already frozen `RECOVERY_ALREADY_FROZEN`; freezes the recovery. `is_frozen(recovery_id)`. `attempt_settle(recovery_id, amount_cents) -> True`: a frozen recovery raises `RECOVERY_FROZEN`; bad amount `AMOUNT_INVALID`; if an award exists for that recovery and the amount differs -> `SETTLEMENT_MISMATCH`. `award(dispute_id, new_amount_cents, evidence) -> entry`: unknown `DISPUTE_UNKNOWN`, already awarded `DISPUTE_CLOSED`, bad amount `AMOUNT_INVALID`, empty/non-dict evidence `DISPUTE_BAD_EVIDENCE`; unfreezes, records the award and appends `{"kind":"AWARD","data":{"dispute_id","recovery_id","from_cents","to_cents","evidence"}}`. `status(dispute_id) -> copy` (keys `recovery_id, reason, original_amount_cents, status` where status is `"OPEN"`/`"AWARDED"`, `awarded_cents`). `entries() -> list of copies {"seq","kind","data","prev_hash","entry_hash"}`. `verify_chain(entries=None) -> bool` recomputes every hash, checks the `GENESIS` start and consecutive `prev_hash`/`seq` links, and the final head when `entries` is None; any tampering returns False.
+
+## 9. `batch.py` - batches, sequence, reorg
+
+`SettlementEngine(confirmation_depth=6)` (depth < 1 -> `BATCH_BAD_DEPTH`). `settle(batch_id, seq, entries) -> {"batch_id","seq","height","replayed","balances"}`: batch_id non-empty str (`BATCH_BAD_ID`), seq int (`SEQ_INVALID`), entries list of `{"account": non-empty str, "amount_cents": int}` (`BATCH_BAD_ENTRY`). Each accepted batch appends a block `{"height","seq","batch_id","entries","prev_hash","hash"}` where hash = canonical_hash of the block without `hash` (prev_hash `"GENESIS"` for block 1); balances accumulate all block entries from zero. Replaying the identical `(batch_id, seq, entries)` returns the original height with `"replayed": True` and changes nothing; the same batch_id with different content raises `BATCH_CONFLICT`. A new batch must have `seq == last accepted seq + 1`: smaller -> `SEQ_STALE`, larger -> `SEQ_GAP`. `balances()`, `block_hashes()`, `confirmations(height)` = `tip - height + 1` for valid heights else 0. `rollback_to(height) -> {"rolled_back": [batch ids], "tip_height", "balances"}`: height must be 1..tip-1 (`ROLLBACK_BAD_HEIGHT`); allowed only when `tip - height <= confirmation_depth`, else `ROLLBACK_TOO_DEEP`; removes blocks above height, forgets their batch ids, recomputes balances, and makes the removed sequence numbers available again (a replacement batch with the same batch_id and seq may differ from the rolled-back one).
+
+## 10. `migration.py` - Sawtooth to Corda cutover
+
+`STATE_CLASS = {"treaty":"ReinTreatyState","claim":"ReinClaimState","recovery":"ReinRecoveryState","voucher":"ReinVoucherState","net":"ReinNetState"}`. `FLOW_MAP = {("treatyd","create"):"TreatyCreateFlow", ("treatyd","amend"):"TreatyAmendmentFlow", ("claimd","register"):"ClaimRegistrationFlow", ("claimd","assess"):"ClaimAssessmentFlow", ("netd","book_recovery"):"RecoveryBookingFlow", ("netd","issue_voucher"):"VoucherIssueFlow", ("netd","upgrade_voucher"):"VoucherUpgradeFlow", ("netd","settle_net"):"NetSettlementFlow"}`.
+
+- `camel_case(key)`: `share_bps -> shareBps` (first part unchanged, later parts capitalised, joined without underscores).
+- `map_state(entry) -> {"state_class","external_id","legacy_address","legacy_seq","state_type","treaty_id","participants","fields"}`: `external_id = "<address>#<seq>"`, `treaty_id` from payload (default `"GLOBAL"`), `participants` sorted list from payload, `fields` = camelCase of every payload key except `participants` (values unchanged; keys sorted). Unknown state_type -> `MIGRATION_UNKNOWN_STATE`.
+- `map_tx(tx) -> {"flow","tx_id","seq","state_class","external_id","debit_account","credit_account","amount_cents"}`: flow from `FLOW_MAP` (unknown pair -> `MIGRATION_UNKNOWN_FLOW`), class from `STATE_CLASS` (`MIGRATION_UNKNOWN_STATE`), external id as above, and `debit_account`/`credit_account` are `None` when `amount_cents` is 0.
+- `build_ledger(legacy) -> {"states","flows","opening_balances","height","merkle_root"}`: states sorted by `(seq, address)`, flows sorted by seq; opening balances copied from `legacy["meta"]`.
+- `balance_check(legacy)`: replay every posting tx (amount > 0) from `meta["opening_balances"]`: debit account minus amount, credit account plus amount; record `NEGATIVE_BALANCE` if a debit side goes below zero, `UNKNOWN_ACCOUNT` for missing accounts, and compare final balances against `meta["closing_balances"]` (`CLOSING_MISMATCH`). Return `{"checked","ok","mismatches","closing"}` (`checked` = number of posting txs, `closing` = sorted final balances).
+- `verify_vouchers(legacy)`: for every entry with `state_type == "voucher"`, check `signature == sha256("<voucher_id>:<claim_id>:<amount_cents>:<issued_seq>:rein-v1")` hex (`BAD_SIGNATURE`); sum `amount_cents` of `CONFIRMED` vouchers and compare with `meta["voucher_confirmed_total_cents"]` (`TOTAL_MISMATCH`). Return `{"checked","confirmed_total_cents","ok","mismatches"}`.
+- `dual_run(legacy, ledger=None, legacy_dir=None) -> {"matched","mismatches","ok"}`: the legacy side runs `legacy/processors/ledger_proc.py:run_legacy(txs, opening_balances)` (default directory: the `legacy/processors` sibling of the `reinledger` package directory); the migrated side replays `flows` from `ledger` (or `build_ledger(legacy)`) sorted by seq, accumulating balances from `opening_balances`. Compare the two result lists row by row: a row is `{"tx_id","seq","debit_account","credit_account","amount_cents","balances"}` with `balances` a sorted dict snapshot after the tx; equal rows count as matched, different rows append `{"seq","kind":"RESULT_MISMATCH","fields":[...]}`; length differences append `{"kind":"COUNT_MISMATCH",...}`; `ok` is true only when there are no mismatches and both lengths are equal. `matched` = number of equal rows.
+- `render_kotlin(states, flows) -> {relative_path: source}`: one file per state class present (`kotlin/states/<StateClass>.kt`; first state of that class by legacy_seq supplies the fields) containing `data class <StateClass>(`, `    val externalId: String,`, `    val participants: List<Party>,` and for each sorted field `    val <camelName>: <Long|String>,` (int values -> `Long`, anything else -> `String`) plus `) : ContractState`; one file per flow (`kotlin/flows/<FlowName>.kt`) containing `class <FlowName>(private val externalId: String) : FlowLogic<Unit>() {`.
+- `migrate(legacy, out_dir=None, legacy_dir=None) -> report`: builds the ledger, runs balance_check, dual_run and verify_vouchers, renders Kotlin, and never mutates `legacy`. Report keys: `state_count`, `flow_count`, `state_classes` (sorted), `flows` (sorted unique flow names), `balance`, `dual_run`, `vouchers`, `legacy_readonly` (true when the canonical hash is unchanged), `legacy_sha256` (hash before), `kotlin_artifacts` (sorted relative paths), `corda_digest = canonical_hash({"states": states, "flows": flows})`. When `out_dir` is given, write the Kotlin files under `out_dir/kotlin/states` and `out_dir/kotlin/flows`, plus `out_dir/corda_ledger.json` (the ledger) and `out_dir/migration_report.json` (the report/report before file fields).
+- `migrate_from_disk(legacy_path, out_dir, legacy_dir=None) -> report`: read the JSON file read-only, call `migrate`, re-hash the file, and add `legacy_file_sha256` and `legacy_file_unchanged` (true when the file hash did not change).
+
+## Acceptance
+
+The hidden grading tests import the functions/classes above from `/app/reinledger` and check the seeded snapshot (`legacy/chain_kv.json`, 55 entries / 55 transactions, 10 claims, 13 vouchers) plus small boundary fixtures. Run `seed/gen_seed.py` only to inspect the seed; it must remain deterministic. Reference evidence in the surrounding repository: `README.md`, `plan/dag.json`, `plan/milestones.md`, `proof/`.

@@ -1,0 +1,11 @@
+--- a/net.py
++++ b/net.py
+@@ -16,7 +16,7 @@
+     _amount(recovery_cents, "recovery_cents")
+     if not _is_int(fee_bps) or fee_bps < 0 or fee_bps > 10000:
+         raise ReinError("NET_FEE_INVALID", str(fee_bps))
+-    return recovery_cents * fee_bps // 10000
++    return (recovery_cents * fee_bps + 9999) // 10000
+ 
+ 
+ def net_recovery(recovery_cents, arrears_cents, deposit_cents, fee_bps=0):

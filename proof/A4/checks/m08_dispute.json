@@ -1,0 +1,11 @@
+{
+ "award_cents": 1315000,
+ "entries": 2,
+ "frozen_code": "RECOVERY_FROZEN",
+ "mismatch_code": "SETTLEMENT_MISMATCH",
+ "ok": true,
+ "original_amount_cents": 1340000,
+ "settle_amended": true,
+ "verify": true,
+ "verify_tampered": false
+}

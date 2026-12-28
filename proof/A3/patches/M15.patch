@@ -1,0 +1,11 @@
+--- a/reserve.py
++++ b/reserve.py
+@@ -25,7 +25,7 @@
+     paid = 0
+     applied = []
+     for voucher in vouchers:
+-        if voucher.get("on_chain") is True:
++        if True:
+             amount = voucher.get("amount_cents")
+             if not _is_int(amount) or amount < 0:
+                 raise ReinError("AMOUNT_INVALID", "voucher.amount_cents")

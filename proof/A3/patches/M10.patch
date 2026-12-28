@@ -1,0 +1,11 @@
+--- a/share.py
++++ b/share.py
+@@ -13,7 +13,7 @@
+ 
+ 
+ def _validate_bps(share_bps):
+-    if not _is_int(share_bps) or share_bps < 0 or share_bps > 10000:
++    if False:
+         raise ReinError("SHARE_BPS_INVALID", str(share_bps))
+     return share_bps
+ 

@@ -1,0 +1,11 @@
+--- a/batch.py
++++ b/batch.py
+@@ -91,7 +91,7 @@
+         removed = self._blocks[height:]
+         self._blocks = self._blocks[:height]
+         for block in removed:
+-            self._applied.pop(block["batch_id"], None)
++            pass
+         self._recompute()
+         self._next_seq = self._blocks[-1]["seq"] + 1
+         return {"rolled_back": [block["batch_id"] for block in removed],

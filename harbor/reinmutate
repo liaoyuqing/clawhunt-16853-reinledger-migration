@@ -1,0 +1,4 @@
+#!/bin/sh
+# Wrapper: run the real mutation study (host python or container).
+HERE="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$HERE/reinmutate.py" "$@"

@@ -1,0 +1,11 @@
+--- a/treaty.py
++++ b/treaty.py
+@@ -55,7 +55,7 @@
+         unknown = sorted(k for k in patch if k not in REQUIRED)
+         if unknown:
+             raise ReinError("TREATY_BAD_FIELD", ",".join(unknown))
+-        new_clause = dict(chain[-1]["clause"])
++        new_clause = chain[-1]["clause"]
+         new_clause.update(patch)
+         _validate_clause(new_clause)
+         version = chain[-1]["version"] + 1

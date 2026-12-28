@@ -1,0 +1,11 @@
+{
+ "blind_runs": 1,
+ "blocked": 10,
+ "empty_passed": 0,
+ "image_id": "sha256:017473be062e689db9dba321110cf80f6ba23d0f3623bb2d8efa3ba7cd5bd442",
+ "leak": 0,
+ "ok": true,
+ "probes": 10,
+ "sealed": 1,
+ "trial_passed": 10
+}

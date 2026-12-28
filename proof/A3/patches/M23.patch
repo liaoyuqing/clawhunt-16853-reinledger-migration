@@ -1,0 +1,11 @@
+--- a/recon.py
++++ b/recon.py
+@@ -45,7 +45,7 @@
+             kind = "POLICY_DIFF"
+         else:
+             kind = "TRIPLE_DIFF"
+-        parked = (pv if pv is not None else 0) - (bv if bv is not None else 0)
++        parked = (bv if bv is not None else 0) - (pv if pv is not None else 0)
+         differences.append({"key": key, "policy_cents": pv, "ledger_cents": lv, "bank_cents": bv,
+                             "kind": kind, "parked_cents": parked})
+     return {"matched": matched, "differences": differences,

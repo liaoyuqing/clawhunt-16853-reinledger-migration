@@ -1,0 +1,11 @@
+--- a/orgs.py
++++ b/orgs.py
+@@ -17,7 +17,7 @@
+         raise ReinError("ORG_INACTIVE", org_id)
+     if action not in ROLE_ACTIONS.get(org.get("role"), set()):
+         raise ReinError("ORG_ROLE_DENIED", "%s:%s" % (org_id, action))
+-    if treaty_id not in org.get("treaties", []):
++    if False:
+         raise ReinError("ORG_TREATY_DENIED", "%s:%s" % (org_id, treaty_id))
+     if as_of_seq > org.get("cert_expires_seq", -1):
+         raise ReinError("ORG_CERT_EXPIRED", org_id)

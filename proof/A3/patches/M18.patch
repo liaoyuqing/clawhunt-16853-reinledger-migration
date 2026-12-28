@@ -1,0 +1,11 @@
+--- a/net.py
++++ b/net.py
+@@ -24,7 +24,7 @@
+     _amount(arrears_cents, "arrears_cents")
+     _amount(deposit_cents, "deposit_cents")
+     fee = fee_amount(recovery_cents, fee_bps)
+-    net = recovery_cents - fee - arrears_cents - deposit_cents
++    net = recovery_cents - fee - arrears_cents + deposit_cents
+     if net > 0:
+         direction = "RECEIVABLE"
+     elif net < 0:

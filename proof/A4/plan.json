@@ -1,0 +1,289 @@
+{
+ "checks": [
+  {
+   "evidence": "proof/A4/checks/m01_legacy_freeze.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "legacy-freeze",
+   "pass_line": "M01_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M01_OK txs=55 entries=55 chain_ok=True merkle_ok=True legacy_hash=dba2b7afb8aa7a12",
+   "verify": "python3 rein/milestones/m01_legacy_freeze.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m02_org.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "org",
+   "pass_line": "M02_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M02_OK allowed=5 denied=5 wrong=0",
+   "verify": "python3 rein/milestones/m02_org.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m03_treaty.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "treaty",
+   "pass_line": "M03_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M03_OK treaties=4 versions=8 dup_rejected=True",
+   "verify": "python3 rein/milestones/m03_treaty.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m04_claims.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "claims",
+   "pass_line": "M04_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M04_OK claims=10 dup_rejected=True skip_rejected=True back_rejected=True",
+   "verify": "python3 rein/milestones/m04_claims.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m05_recovery.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "recovery",
+   "pass_line": "M05_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M05_OK recoveries=10 matched=10 vouchers=13 confirmed_total=9245800",
+   "verify": "python3 rein/milestones/m05_recovery.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m08_dispute.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "dispute",
+   "pass_line": "M08_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M08_OK frozen_blocked=True awards=1 chain=2 verify=True tamper_detected=True",
+   "verify": "python3 rein/milestones/m08_dispute.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m06_net.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "net",
+   "pass_line": "M06_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M06_OK nets=4 matched=4 payable_ok=True nil_ok=True",
+   "verify": "python3 rein/milestones/m06_net.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m07_recon.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "recon",
+   "pass_line": "M07_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M07_OK matched=7 diffs=3 parked=241000",
+   "verify": "python3 rein/milestones/m07_recon.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m09_audit.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "audit",
+   "pass_line": "M09_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M09_OK verdict=ok mutants=34/34 probes=10/10 trial=ok",
+   "verify": "python3 rein/milestones/m09_audit.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m10_cutover.json",
+   "evidence_ok": true,
+   "exit_code": 0,
+   "id": "cutover",
+   "pass_line": "M10_OK",
+   "passed": true,
+   "stderr_tail": "",
+   "stdout_tail": "M10_OK states=55 flows=55 balance=ok dual_run=55 vouchers=ok legacy_readonly=True corda_digest=a73929c1daa0d64b",
+   "verify": "python3 rein/milestones/m10_cutover.py"
+  }
+ ],
+ "checks_passed": 10,
+ "checks_total": 10,
+ "cycles": 0,
+ "edge_count": 17,
+ "edges": [
+  [
+   "legacy-freeze",
+   "org"
+  ],
+  [
+   "legacy-freeze",
+   "treaty"
+  ],
+  [
+   "org",
+   "treaty"
+  ],
+  [
+   "org",
+   "claims"
+  ],
+  [
+   "treaty",
+   "claims"
+  ],
+  [
+   "treaty",
+   "recovery"
+  ],
+  [
+   "claims",
+   "recovery"
+  ],
+  [
+   "recovery",
+   "net"
+  ],
+  [
+   "net",
+   "recon"
+  ],
+  [
+   "org",
+   "dispute"
+  ],
+  [
+   "recovery",
+   "dispute"
+  ],
+  [
+   "recon",
+   "audit"
+  ],
+  [
+   "dispute",
+   "audit"
+  ],
+  [
+   "recovery",
+   "cutover"
+  ],
+  [
+   "net",
+   "cutover"
+  ],
+  [
+   "recon",
+   "cutover"
+  ],
+  [
+   "audit",
+   "cutover"
+  ]
+ ],
+ "gate": "A4",
+ "generated_utc": "2026-12-28T09:50:03.923592+00:00",
+ "longest_chain": {
+  "length": 9,
+  "path": [
+   "legacy-freeze",
+   "org",
+   "treaty",
+   "claims",
+   "recovery",
+   "net",
+   "recon",
+   "audit",
+   "cutover"
+  ]
+ },
+ "node_count": 10,
+ "nodes": [
+  {
+   "evidence": "proof/A4/checks/m01_legacy_freeze.json",
+   "id": "legacy-freeze",
+   "pass_line": "M01_OK",
+   "station": "\u65e7\u7ad9\u51bb\u7ed3",
+   "summary": "\u51bb\u7ed3 Sawtooth \u5feb\u7167\uff1a\u6821\u9a8c 55 \u6761\u72b6\u6001\u54c8\u5e0c\u94fe\u4e0e Merkle \u6839\uff0c\u786e\u8ba4 seed 20261228 \u4e0e\u65e7\u94fe\u53ea\u8bfb\u57fa\u7ebf\u3002",
+   "verify": "python3 rein/milestones/m01_legacy_freeze.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m02_org.json",
+   "id": "org",
+   "pass_line": "M02_OK",
+   "station": "\u7ec4\u7ec7\u51c6\u5165",
+   "summary": "\u6309\u7ec4\u7ec7\u8bc1\u4e66\u3001\u89d2\u8272\u77e9\u9635\u4e0e\u6761\u7ea6\u5206\u533a\u6821\u9a8c\u5206\u51fa/\u5206\u5165/\u7ecf\u7eaa/\u4ef2\u88c1\u65b9\u51c6\u5165\u77e9\u9635\u3002",
+   "verify": "python3 rein/milestones/m02_org.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m03_treaty.json",
+   "id": "treaty",
+   "pass_line": "M03_OK",
+   "station": "\u6761\u7ea6\u6761\u6b3e\u7248\u672c",
+   "summary": "\u5c06\u79cd\u5b50\u6761\u7ea6\u6309\u7248\u672c\u51bb\u7ed3\u4e3a append-only \u6761\u6b3e\u94fe\uff0c\u6821\u9a8c\u7248\u672c\u8fde\u7eed\u4e0e\u65e7\u7248\u4e0d\u53ef\u53d8\u3002",
+   "verify": "python3 rein/milestones/m03_treaty.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m04_claims.json",
+   "id": "claims",
+   "pass_line": "M04_OK",
+   "station": "\u8d54\u6848\u767b\u8bb0\u4e0e\u72b6\u6001",
+   "summary": "\u767b\u8bb0 10 \u7b14\u8d54\u6848\uff0c\u6821\u9a8c\u62a5\u6848\u53f7\u552f\u4e00\u4e0e\u72b6\u6001\u673a\u53ea\u8bb8\u524d\u8fdb\u3002",
+   "verify": "python3 rein/milestones/m04_claims.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m05_recovery.json",
+   "id": "recovery",
+   "pass_line": "M05_OK",
+   "station": "\u644a\u56de\u4e0e\u51ed\u8bc1\u5347\u7ea7",
+   "summary": "\u6309\u6761\u6b3e\u4efd\u989d/\u9650\u989d/\u8d77\u8d54\u70b9\u8ba1\u7b97\u644a\u56de\uff0c\u6838\u5bf9 13 \u5f20\u51ed\u8bc1\u7684\u786e\u8ba4\u72b6\u6001\u4e0e\u5408\u8ba1\u3002",
+   "verify": "python3 rein/milestones/m05_recovery.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m06_net.json",
+   "id": "net",
+   "pass_line": "M06_OK",
+   "station": "\u51c0\u989d\u62b5\u9500",
+   "summary": "\u6309\u644a\u56de\u2212\u8d39\u7528\u2212\u6b20\u6b3e\u2212\u4fdd\u8bc1\u91d1\u8ba1\u7b97\u6bcf\u6761\u7ea6\u51c0\u989d\uff0c\u6821\u9a8c\u7b26\u53f7\u4e0e\u820d\u5165\u3002",
+   "verify": "python3 rein/milestones/m06_net.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m07_recon.json",
+   "id": "recon",
+   "pass_line": "M07_OK",
+   "station": "\u4e09\u5355\u5bf9\u8d26",
+   "summary": "\u4fdd\u5355\u660e\u7ec6/\u8d26\u672c/\u94f6\u884c\u6d41\u6c34\u4e09\u5355\u5bf9\u8d26\uff0c\u5dee\u5f02\u6309\u7c7b\u578b\u6302\u8d26\u7559\u75d5\u3002",
+   "verify": "python3 rein/milestones/m07_recon.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m08_dispute.json",
+   "id": "dispute",
+   "pass_line": "M08_OK",
+   "station": "\u4e89\u8bae\u51bb\u7ed3\u4e0e\u4ef2\u88c1\u6539\u5224",
+   "summary": "\u6253\u5f00\u4e89\u8bae\u51bb\u7ed3\u644a\u56de\u3001\u4ef2\u88c1\u6539\u5224\u5e76\u89e3\u51bb\uff0c\u6821\u9a8c\u5168\u94fe\u5b58\u8bc1\u4e0e\u7be1\u6539\u68c0\u6d4b\u3002",
+   "verify": "python3 rein/milestones/m08_dispute.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m09_audit.json",
+   "id": "audit",
+   "pass_line": "M09_OK",
+   "station": "\u5224\u5206\u4e0e\u5ba1\u8ba1\u590d\u6838",
+   "summary": "\u6c47\u603b A2 \u5224\u5206\u3001A3 34 \u53d8\u5f02\u3001A5 10 \u63a2\u6d4b\u7684\u5b9e\u8dd1\u8bc1\u636e\u5e76\u8ba1\u7b97\u8bc1\u636e\u6458\u8981\u3002",
+   "verify": "python3 rein/milestones/m09_audit.py"
+  },
+  {
+   "evidence": "proof/A4/checks/m10_cutover.json",
+   "id": "cutover",
+   "pass_line": "M10_OK",
+   "station": "\u5272\u63a5\u8fc1\u79fb",
+   "summary": "Sawtooth\u2192Corda \u9010\u7b14\u6620\u5c04\u3001\u9010\u7b14\u4f59\u989d\u6821\u9a8c\u3001\u53cc\u8dd1\u5bf9\u8d26\u3001\u65e7\u94fe\u53ea\u8bfb\u4e0e Kotlin \u4ea7\u7269\u3002",
+   "verify": "python3 rein/milestones/m10_cutover.py"
+  }
+ ],
+ "ok": true,
+ "problems": []
+}

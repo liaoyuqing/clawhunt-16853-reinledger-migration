@@ -1,0 +1,12 @@
+{
+ "ended_utc": "2026-12-28T09:43:49.535Z",
+ "model": "DSH subagent trial-16853 (same runtime family; blind: instruction + environment only)",
+ "solution_removed": true,
+ "solver_smoke_checks": 387,
+ "started_utc": "2026-12-28T09:27:18.364Z",
+ "steps": 21,
+ "tests_not_mounted_for_solver": true,
+ "tokens": null,
+ "tokens_note": "runtime did not expose token usage to the trial agent",
+ "wait_ms": 991171
+}

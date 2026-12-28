@@ -1,0 +1,274 @@
+[
+ {
+  "id": "M01",
+  "suite": "Suite01Org",
+  "file": "orgs.py",
+  "note": "org status check removed",
+  "old": "    if org.get(\"status\") != \"active\":\n        raise ReinError(\"ORG_INACTIVE\", org_id)\n",
+  "new": "    if False:\n        raise ReinError(\"ORG_INACTIVE\", org_id)\n"
+ },
+ {
+  "id": "M02",
+  "suite": "Suite01Org",
+  "file": "orgs.py",
+  "note": "treaty partition check removed",
+  "old": "    if treaty_id not in org.get(\"treaties\", []):\n        raise ReinError(\"ORG_TREATY_DENIED\", \"%s:%s\" % (org_id, treaty_id))\n",
+  "new": "    if False:\n        raise ReinError(\"ORG_TREATY_DENIED\", \"%s:%s\" % (org_id, treaty_id))\n"
+ },
+ {
+  "id": "M03",
+  "suite": "Suite01Org",
+  "file": "orgs.py",
+  "note": "certificate expiry boundary becomes exclusive",
+  "old": "    if as_of_seq > org.get(\"cert_expires_seq\", -1):",
+  "new": "    if as_of_seq >= org.get(\"cert_expires_seq\", -1):"
+ },
+ {
+  "id": "M04",
+  "suite": "Suite02Treaty",
+  "file": "treaty.py",
+  "note": "amend mutates previous clause in place",
+  "old": "        new_clause = dict(chain[-1][\"clause\"])\n        new_clause.update(patch)\n",
+  "new": "        new_clause = chain[-1][\"clause\"]\n        new_clause.update(patch)\n"
+ },
+ {
+  "id": "M05",
+  "suite": "Suite02Treaty",
+  "file": "treaty.py",
+  "note": "version gap accepted",
+  "old": "        if chain and version != chain[-1][\"version\"] + 1:\n            raise ReinError(\"TREATY_VERSION_GAP\", \"%s:v%s\" % (treaty_id, version))\n",
+  "new": "        if False:\n            raise ReinError(\"TREATY_VERSION_GAP\", \"%s:v%s\" % (treaty_id, version))\n"
+ },
+ {
+  "id": "M06",
+  "suite": "Suite02Treaty",
+  "file": "treaty.py",
+  "note": "unknown amendment field accepted",
+  "old": "        unknown = sorted(k for k in patch if k not in REQUIRED)\n        if unknown:\n            raise ReinError(\"TREATY_BAD_FIELD\", \",\".join(unknown))\n",
+  "new": "        unknown = []\n        if unknown:\n            raise ReinError(\"TREATY_BAD_FIELD\", \",\".join(unknown))\n"
+ },
+ {
+  "id": "M07",
+  "suite": "Suite03Share",
+  "file": "share.py",
+  "note": "premium share floors instead of half-up",
+  "old": "    return (premium_cents * share_bps + 5000) // 10000",
+  "new": "    return (premium_cents * share_bps) // 10000"
+ },
+ {
+  "id": "M08",
+  "suite": "Suite03Share",
+  "file": "share.py",
+  "note": "attachment not subtracted",
+  "old": "    excess = loss_cents - clause[\"attachment_cents\"]",
+  "new": "    excess = loss_cents"
+ },
+ {
+  "id": "M09",
+  "suite": "Suite03Share",
+  "file": "share.py",
+  "note": "aggregate stop-loss cap ignored",
+  "old": "    return min(raw, clause[\"limit_cents\"], remaining)",
+  "new": "    return min(raw, clause[\"limit_cents\"])"
+ },
+ {
+  "id": "M10",
+  "suite": "Suite03Share",
+  "file": "share.py",
+  "note": "share bps range validation removed",
+  "old": "    if not _is_int(share_bps) or share_bps < 0 or share_bps > 10000:\n        raise ReinError(\"SHARE_BPS_INVALID\", str(share_bps))\n",
+  "new": "    if False:\n        raise ReinError(\"SHARE_BPS_INVALID\", str(share_bps))\n"
+ },
+ {
+  "id": "M11",
+  "suite": "Suite04Claims",
+  "file": "claims.py",
+  "note": "duplicate report number accepted",
+  "old": "        if report_no in self._report_index:\n            raise ReinError(\"CLAIM_DUPLICATE_REPORT_NO\", report_no)\n",
+  "new": "        if False:\n            raise ReinError(\"CLAIM_DUPLICATE_REPORT_NO\", report_no)\n"
+ },
+ {
+  "id": "M12",
+  "suite": "Suite04Claims",
+  "file": "claims.py",
+  "note": "forward state skip allowed",
+  "old": "        if new_index != old_index + 1:",
+  "new": "        if new_index < old_index + 1:"
+ },
+ {
+  "id": "M13",
+  "suite": "Suite04Claims",
+  "file": "claims.py",
+  "note": "backward state transition allowed",
+  "old": "        if new_index != old_index + 1:",
+  "new": "        if new_index > old_index + 1:"
+ },
+ {
+  "id": "M14",
+  "suite": "Suite05Reserve",
+  "file": "reserve.py",
+  "note": "aging bucket boundary shifted",
+  "old": "        if age_days <= limit:",
+  "new": "        if age_days < limit:"
+ },
+ {
+  "id": "M15",
+  "suite": "Suite05Reserve",
+  "file": "reserve.py",
+  "note": "off-chain vouchers counted",
+  "old": "        if voucher.get(\"on_chain\") is True:",
+  "new": "        if True:"
+ },
+ {
+  "id": "M16",
+  "suite": "Suite05Reserve",
+  "file": "reserve.py",
+  "note": "exact full reversal rejected",
+  "old": "    if reversed_so_far + amount_cents > accrued:",
+  "new": "    if reversed_so_far + amount_cents >= accrued:"
+ },
+ {
+  "id": "M17",
+  "suite": "Suite06Net",
+  "file": "net.py",
+  "note": "fee rounded up instead of down",
+  "old": "    return recovery_cents * fee_bps // 10000",
+  "new": "    return (recovery_cents * fee_bps + 9999) // 10000"
+ },
+ {
+  "id": "M18",
+  "suite": "Suite06Net",
+  "file": "net.py",
+  "note": "deposit sign flipped",
+  "old": "    net = recovery_cents - fee - arrears_cents - deposit_cents",
+  "new": "    net = recovery_cents - fee - arrears_cents + deposit_cents"
+ },
+ {
+  "id": "M19",
+  "suite": "Suite06Net",
+  "file": "net.py",
+  "note": "nil net reported as receivable",
+  "old": "    if net > 0:\n        direction = \"RECEIVABLE\"\n    elif net < 0:",
+  "new": "    if net >= 0:\n        direction = \"RECEIVABLE\"\n    elif net < 0:"
+ },
+ {
+  "id": "M20",
+  "suite": "Suite07Recon",
+  "file": "recon.py",
+  "note": "duplicate reconciliation keys accepted",
+  "old": "        if key in out:\n            raise ReinError(\"RECON_DUPLICATE_KEY\", \"%s:%s\" % (source, key))\n",
+  "new": "        if False:\n            raise ReinError(\"RECON_DUPLICATE_KEY\", \"%s:%s\" % (source, key))\n"
+ },
+ {
+  "id": "M21",
+  "suite": "Suite07Recon",
+  "file": "recon.py",
+  "note": "matched condition loosened to two-way agreement",
+  "old": "        if pv is not None and lv is not None and bv is not None and pv == lv == bv:",
+  "new": "        if pv is not None and lv is not None and bv is not None and (pv == lv or lv == bv):"
+ },
+ {
+  "id": "M22",
+  "suite": "Suite07Recon",
+  "file": "recon.py",
+  "note": "missing bank classified as incomplete",
+  "old": "        if pv is not None and lv is not None and bv is None:\n            kind = \"MISSING_BANK\"",
+  "new": "        if pv is not None and lv is not None and bv is None:\n            kind = \"INCOMPLETE\""
+ },
+ {
+  "id": "M23",
+  "suite": "Suite07Recon",
+  "file": "recon.py",
+  "note": "parked amount sign reversed",
+  "old": "        parked = (pv if pv is not None else 0) - (bv if bv is not None else 0)",
+  "new": "        parked = (bv if bv is not None else 0) - (pv if pv is not None else 0)"
+ },
+ {
+  "id": "M24",
+  "suite": "Suite08Dispute",
+  "file": "dispute.py",
+  "note": "frozen recovery may settle",
+  "old": "        if recovery_id in self._frozen:\n            raise ReinError(\"RECOVERY_FROZEN\", recovery_id)\n",
+  "new": "        if False:\n            raise ReinError(\"RECOVERY_FROZEN\", recovery_id)\n"
+ },
+ {
+  "id": "M25",
+  "suite": "Suite08Dispute",
+  "file": "dispute.py",
+  "note": "second arbitration award allowed",
+  "old": "        if dispute[\"status\"] != \"OPEN\":\n            raise ReinError(\"DISPUTE_CLOSED\", dispute_id)\n",
+  "new": "        if False:\n            raise ReinError(\"DISPUTE_CLOSED\", dispute_id)\n"
+ },
+ {
+  "id": "M26",
+  "suite": "Suite08Dispute",
+  "file": "dispute.py",
+  "note": "evidence hash check disabled",
+  "old": "            if entry.get(\"entry_hash\") != canonical_hash(body):\n                return False\n",
+  "new": "            if False:\n                return False\n"
+ },
+ {
+  "id": "M27",
+  "suite": "Suite09Batch",
+  "file": "batch.py",
+  "note": "idempotent replay branch disabled",
+  "old": "            if record[\"seq\"] == seq and record[\"entries\"] == normalized:\n                return {\"batch_id\": batch_id, \"seq\": seq, \"height\": record[\"height\"],\n                        \"replayed\": True, \"balances\": self.balances()}\n",
+  "new": "            if False:\n                return {\"batch_id\": batch_id, \"seq\": seq, \"height\": record[\"height\"],\n                        \"replayed\": True, \"balances\": self.balances()}\n"
+ },
+ {
+  "id": "M28",
+  "suite": "Suite09Batch",
+  "file": "batch.py",
+  "note": "batch conflict raise turned into pass",
+  "old": "            raise ReinError(\"BATCH_CONFLICT\", batch_id)",
+  "new": "            pass"
+ },
+ {
+  "id": "M29",
+  "suite": "Suite09Batch",
+  "file": "batch.py",
+  "note": "deep reorg rollback allowed",
+  "old": "        if tip - height > self.confirmation_depth:\n            raise ReinError(\"ROLLBACK_TOO_DEEP\", \"height=%d tip=%d\" % (height, tip))\n",
+  "new": "        if False:\n            raise ReinError(\"ROLLBACK_TOO_DEEP\", \"height=%d tip=%d\" % (height, tip))\n"
+ },
+ {
+  "id": "M30",
+  "suite": "Suite09Batch",
+  "file": "batch.py",
+  "note": "rolled-back batch ids stay applied",
+  "old": "        for block in removed:\n            self._applied.pop(block[\"batch_id\"], None)\n",
+  "new": "        for block in removed:\n            pass\n"
+ },
+ {
+  "id": "M31",
+  "suite": "Suite10Migration",
+  "file": "common.py",
+  "note": "camelCase conversion loses capitalisation",
+  "old": "    return parts[0] + \"\".join(p[:1].upper() + p[1:] for p in parts[1:])",
+  "new": "    return parts[0] + \"\".join(p for p in parts[1:])"
+ },
+ {
+  "id": "M32",
+  "suite": "Suite10Migration",
+  "file": "migration.py",
+  "note": "voucher signature verification skipped",
+  "old": "        if voucher.get(\"signature\") != _voucher_signature(voucher):\n            mismatches.append({\"seq\": entry[\"seq\"], \"voucher_id\": voucher.get(\"voucher_id\"),\n                               \"kind\": \"BAD_SIGNATURE\"})\n",
+  "new": "        if False:\n            mismatches.append({\"seq\": entry[\"seq\"], \"voucher_id\": voucher.get(\"voucher_id\"),\n                               \"kind\": \"BAD_SIGNATURE\"})\n"
+ },
+ {
+  "id": "M33",
+  "suite": "Suite10Migration",
+  "file": "migration.py",
+  "note": "negative intermediate balance not reported",
+  "old": "        if balances[debit] < 0:\n            mismatches.append({\"seq\": tx[\"seq\"], \"account\": debit, \"kind\": \"NEGATIVE_BALANCE\",\n                               \"balance\": balances[debit]})\n",
+  "new": "        if False:\n            mismatches.append({\"seq\": tx[\"seq\"], \"account\": debit, \"kind\": \"NEGATIVE_BALANCE\",\n                               \"balance\": balances[debit]})\n"
+ },
+ {
+  "id": "M34",
+  "suite": "Suite10Migration",
+  "file": "migration.py",
+  "note": "dual-run migrated side reduced to legacy results",
+  "old": "    migrated_results = _migrated_postings(ledger if ledger is not None else build_ledger(legacy))",
+  "new": "    migrated_results = list(legacy_results)"
+ }
+]

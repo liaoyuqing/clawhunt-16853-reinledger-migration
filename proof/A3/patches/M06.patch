@@ -1,0 +1,11 @@
+--- a/treaty.py
++++ b/treaty.py
+@@ -52,7 +52,7 @@
+         chain = self._chain.get(treaty_id)
+         if not chain:
+             raise ReinError("TREATY_UNKNOWN", treaty_id)
+-        unknown = sorted(k for k in patch if k not in REQUIRED)
++        unknown = []
+         if unknown:
+             raise ReinError("TREATY_BAD_FIELD", ",".join(unknown))
+         new_clause = dict(chain[-1]["clause"])

@@ -1,0 +1,11 @@
+--- a/claims.py
++++ b/claims.py
+@@ -51,7 +51,7 @@
+             raise ReinError("CLAIM_UNKNOWN_STATE", str(new_state))
+         old_index = STATES.index(record["state"])
+         new_index = STATES.index(new_state)
+-        if new_index != old_index + 1:
++        if new_index > old_index + 1:
+             raise ReinError("CLAIM_BAD_TRANSITION", "%s->%s" % (record["state"], new_state))
+         record["state"] = new_state
+         return dict(record)

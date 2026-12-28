@@ -1,0 +1,11 @@
+--- a/migration.py
++++ b/migration.py
+@@ -161,7 +161,7 @@
+ def dual_run(legacy, ledger=None, legacy_dir=None):
+     proc = _load_legacy_processors(legacy_dir)
+     legacy_results = proc.run_legacy(legacy["txs"], legacy["meta"]["opening_balances"])
+-    migrated_results = _migrated_postings(ledger if ledger is not None else build_ledger(legacy))
++    migrated_results = list(legacy_results)
+     mismatches = []
+     matched = 0
+     if len(legacy_results) != len(migrated_results):

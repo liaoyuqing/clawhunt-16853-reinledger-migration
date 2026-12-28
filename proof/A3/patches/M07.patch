@@ -1,0 +1,11 @@
+--- a/share.py
++++ b/share.py
+@@ -21,7 +21,7 @@
+ def premium_share(premium_cents, share_bps):
+     _validate_amount(premium_cents, "premium_cents")
+     _validate_bps(share_bps)
+-    return (premium_cents * share_bps + 5000) // 10000
++    return (premium_cents * share_bps) // 10000
+ 
+ 
+ def claim_recovery(loss_cents, clause, stop_loss_used_cents=0):

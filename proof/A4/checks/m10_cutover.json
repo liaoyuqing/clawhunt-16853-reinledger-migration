@@ -1,0 +1,46 @@
+{
+ "balance_checked": 24,
+ "balance_ok": true,
+ "corda_digest": "a73929c1daa0d64b571faafd1b4a4cbf3e9cdaf2fb356819910510d0362c76f1",
+ "dual_run_matched": 55,
+ "dual_run_ok": true,
+ "flow_count": 55,
+ "flows": [
+  "ClaimAssessmentFlow",
+  "ClaimRegistrationFlow",
+  "NetSettlementFlow",
+  "RecoveryBookingFlow",
+  "TreatyAmendmentFlow",
+  "TreatyCreateFlow",
+  "VoucherIssueFlow",
+  "VoucherUpgradeFlow"
+ ],
+ "kotlin_artifacts": [
+  "kotlin/flows/ClaimAssessmentFlow.kt",
+  "kotlin/flows/ClaimRegistrationFlow.kt",
+  "kotlin/flows/NetSettlementFlow.kt",
+  "kotlin/flows/RecoveryBookingFlow.kt",
+  "kotlin/flows/TreatyAmendmentFlow.kt",
+  "kotlin/flows/TreatyCreateFlow.kt",
+  "kotlin/flows/VoucherIssueFlow.kt",
+  "kotlin/flows/VoucherUpgradeFlow.kt",
+  "kotlin/states/ReinClaimState.kt",
+  "kotlin/states/ReinNetState.kt",
+  "kotlin/states/ReinRecoveryState.kt",
+  "kotlin/states/ReinTreatyState.kt",
+  "kotlin/states/ReinVoucherState.kt"
+ ],
+ "legacy_readonly": true,
+ "legacy_sha256": "dba2b7afb8aa7a12e64009038209d7ca630801c4c593205b5cf209558c54c46c",
+ "ok": true,
+ "state_classes": [
+  "ReinClaimState",
+  "ReinNetState",
+  "ReinRecoveryState",
+  "ReinTreatyState",
+  "ReinVoucherState"
+ ],
+ "state_count": 55,
+ "vouchers_checked": 13,
+ "vouchers_ok": true
+}

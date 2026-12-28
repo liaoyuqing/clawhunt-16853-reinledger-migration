@@ -1,0 +1,11 @@
+--- a/reserve.py
++++ b/reserve.py
+@@ -45,7 +45,7 @@
+         raise ReinError("RESERVE_BAD_REASON", "reason required")
+     accrued = accrual["reserve_cents"]
+     reversed_so_far = accrual.get("reversed_cents", 0)
+-    if reversed_so_far + amount_cents > accrued:
++    if reversed_so_far + amount_cents >= accrued:
+         raise ReinError("RESERVE_OVER_REVERSE", str(amount_cents))
+     new_reversed = reversed_so_far + amount_cents
+     history = [dict(item) for item in accrual.get("history", [])]

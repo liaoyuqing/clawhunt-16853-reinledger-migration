@@ -1,0 +1,33 @@
+{
+ "details": [
+  {
+   "direction": "RECEIVABLE",
+   "good": true,
+   "net_cents": 4557650,
+   "treaty_id": "T-0001"
+  },
+  {
+   "direction": "RECEIVABLE",
+   "good": true,
+   "net_cents": 665561,
+   "treaty_id": "T-0002"
+  },
+  {
+   "direction": "RECEIVABLE",
+   "good": true,
+   "net_cents": 3193500,
+   "treaty_id": "T-0003"
+  },
+  {
+   "direction": "RECEIVABLE",
+   "good": true,
+   "net_cents": 414446,
+   "treaty_id": "T-0004"
+  }
+ ],
+ "matched": 4,
+ "nets": 4,
+ "nil_direction": "NIL",
+ "ok": true,
+ "payable_cents": -10000
+}

@@ -1,0 +1,11 @@
+--- a/batch.py
++++ b/batch.py
+@@ -86,7 +86,7 @@
+         if not _is_int(height) or height < 1 or height >= len(self._blocks):
+             raise ReinError("ROLLBACK_BAD_HEIGHT", str(height))
+         tip = len(self._blocks)
+-        if tip - height > self.confirmation_depth:
++        if False:
+             raise ReinError("ROLLBACK_TOO_DEEP", "height=%d tip=%d" % (height, tip))
+         removed = self._blocks[height:]
+         self._blocks = self._blocks[:height]

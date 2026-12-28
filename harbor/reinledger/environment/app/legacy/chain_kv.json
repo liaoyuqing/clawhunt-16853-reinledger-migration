@@ -1,0 +1,2404 @@
+{
+ "entries": [
+  {
+   "address": "treaty:0001",
+   "payload": {
+    "attachment_cents": 100000,
+    "limit_cents": 9000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 3750,
+    "status": "FROZEN",
+    "stop_loss_cents": 25000000,
+    "treaty_id": "T-0001",
+    "version": 1
+   },
+   "prev_hash": "GENESIS",
+   "seq": 1,
+   "state_hash": "dddaf374ce747238d5510c4593601732c8aada3176a73bdc20cd168a6813344d",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0002",
+   "payload": {
+    "attachment_cents": 100000,
+    "limit_cents": 12000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 4000,
+    "status": "FROZEN",
+    "stop_loss_cents": 25000000,
+    "treaty_id": "T-0001",
+    "version": 2
+   },
+   "prev_hash": "dddaf374ce747238d5510c4593601732c8aada3176a73bdc20cd168a6813344d",
+   "seq": 2,
+   "state_hash": "a861b0f04347a1e1791af0c6622b9c3586f1af39583334e6fff1a34abe938ec0",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0003",
+   "payload": {
+    "attachment_cents": 50000,
+    "limit_cents": 5000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 2500,
+    "status": "FROZEN",
+    "stop_loss_cents": 12000000,
+    "treaty_id": "T-0002",
+    "version": 1
+   },
+   "prev_hash": "a861b0f04347a1e1791af0c6622b9c3586f1af39583334e6fff1a34abe938ec0",
+   "seq": 3,
+   "state_hash": "461aedaa03ad08a393b76d295436bc63ddc4b9218ccbe6bae9eeb6e7bdf1612a",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0004",
+   "payload": {
+    "attachment_cents": 50000,
+    "limit_cents": 6000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 3000,
+    "status": "FROZEN",
+    "stop_loss_cents": 15000000,
+    "treaty_id": "T-0002",
+    "version": 2
+   },
+   "prev_hash": "461aedaa03ad08a393b76d295436bc63ddc4b9218ccbe6bae9eeb6e7bdf1612a",
+   "seq": 4,
+   "state_hash": "659712687f33714758f856d4b616e243c74dfcce29536dcd5590701d848790c0",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0005",
+   "payload": {
+    "attachment_cents": 75000,
+    "limit_cents": 6000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 3000,
+    "status": "FROZEN",
+    "stop_loss_cents": 15000000,
+    "treaty_id": "T-0002",
+    "version": 3
+   },
+   "prev_hash": "659712687f33714758f856d4b616e243c74dfcce29536dcd5590701d848790c0",
+   "seq": 5,
+   "state_hash": "972eaf101c9eb86831223f3d8f8ac082fd287e56221d433d6f9321d8ab333262",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0006",
+   "payload": {
+    "attachment_cents": 0,
+    "limit_cents": 4000000,
+    "participants": [
+     "CED-02",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 5000,
+    "status": "FROZEN",
+    "stop_loss_cents": 20000000,
+    "treaty_id": "T-0003",
+    "version": 1
+   },
+   "prev_hash": "972eaf101c9eb86831223f3d8f8ac082fd287e56221d433d6f9321d8ab333262",
+   "seq": 6,
+   "state_hash": "8f1916bf3dd2d0a21f4e52fbcb3867730f0202518cdae145f3318f6a58e7dcb3",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0007",
+   "payload": {
+    "attachment_cents": 20000,
+    "limit_cents": 2000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 1250,
+    "status": "FROZEN",
+    "stop_loss_cents": 6000000,
+    "treaty_id": "T-0004",
+    "version": 1
+   },
+   "prev_hash": "8f1916bf3dd2d0a21f4e52fbcb3867730f0202518cdae145f3318f6a58e7dcb3",
+   "seq": 7,
+   "state_hash": "ad5d6f712629e9753eab50074c1f61b74e6513633ebc48addd741d22583c6476",
+   "state_type": "treaty"
+  },
+  {
+   "address": "treaty:0008",
+   "payload": {
+    "attachment_cents": 20000,
+    "limit_cents": 2500000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 1500,
+    "status": "FROZEN",
+    "stop_loss_cents": 7500000,
+    "treaty_id": "T-0004",
+    "version": 2
+   },
+   "prev_hash": "ad5d6f712629e9753eab50074c1f61b74e6513633ebc48addd741d22583c6476",
+   "seq": 8,
+   "state_hash": "0fd650b37c7aafb3de526a5e6a0d2b25301c949132c69e3a3a09bec57d98bce5",
+   "state_type": "treaty"
+  },
+  {
+   "address": "claim:0009",
+   "payload": {
+    "age_days": 12,
+    "claim_id": "CLM-0001",
+    "loss_cents": 8000000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0001",
+    "status": "REGISTERED",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "0fd650b37c7aafb3de526a5e6a0d2b25301c949132c69e3a3a09bec57d98bce5",
+   "seq": 9,
+   "state_hash": "24fd5803a826006654afe7ef5ce79c5ab122804f2525048e5be104a8f92ad99e",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0010",
+   "payload": {
+    "age_days": 12,
+    "claim_id": "CLM-0001",
+    "loss_cents": 8000000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0001",
+    "status": "ASSESSING",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "24fd5803a826006654afe7ef5ce79c5ab122804f2525048e5be104a8f92ad99e",
+   "seq": 10,
+   "state_hash": "a983d5eb41c1a71431421286644c8dbeb3f994be377c2107e703cee03ef328ac",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0011",
+   "payload": {
+    "age_days": 31,
+    "claim_id": "CLM-0002",
+    "loss_cents": 3450000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0002",
+    "status": "REGISTERED",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "a983d5eb41c1a71431421286644c8dbeb3f994be377c2107e703cee03ef328ac",
+   "seq": 11,
+   "state_hash": "351ce68e12f9100bece6db117a1760659452f95f93d67d7531d82bb2b5f2e6a7",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0012",
+   "payload": {
+    "age_days": 31,
+    "claim_id": "CLM-0002",
+    "loss_cents": 3450000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0002",
+    "status": "ASSESSING",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "351ce68e12f9100bece6db117a1760659452f95f93d67d7531d82bb2b5f2e6a7",
+   "seq": 12,
+   "state_hash": "945a92c93f5bf082b6dd3299a54d8344bc44a8a94077347c67d42a0e590b7a83",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0013",
+   "payload": {
+    "age_days": 90,
+    "claim_id": "CLM-0003",
+    "loss_cents": 1200000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0003",
+    "status": "REGISTERED",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "945a92c93f5bf082b6dd3299a54d8344bc44a8a94077347c67d42a0e590b7a83",
+   "seq": 13,
+   "state_hash": "59404e192a23e79490e0967bb6add4cc5a7563d921be3ad7ca1d6c74466437a5",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0014",
+   "payload": {
+    "age_days": 90,
+    "claim_id": "CLM-0003",
+    "loss_cents": 1200000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0003",
+    "status": "ASSESSING",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "59404e192a23e79490e0967bb6add4cc5a7563d921be3ad7ca1d6c74466437a5",
+   "seq": 14,
+   "state_hash": "6bea6bc3971034d1dc9716dff7b949ee09b1e4ccf8d1819a15463a1207a0a955",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0015",
+   "payload": {
+    "age_days": 91,
+    "claim_id": "CLM-0004",
+    "loss_cents": 2100000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0004",
+    "status": "REGISTERED",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "6bea6bc3971034d1dc9716dff7b949ee09b1e4ccf8d1819a15463a1207a0a955",
+   "seq": 15,
+   "state_hash": "51798786675309292c5a01df5cdc230513b3c3b2b30eac85557fbce465675026",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0016",
+   "payload": {
+    "age_days": 91,
+    "claim_id": "CLM-0004",
+    "loss_cents": 2100000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0004",
+    "status": "ASSESSING",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "51798786675309292c5a01df5cdc230513b3c3b2b30eac85557fbce465675026",
+   "seq": 16,
+   "state_hash": "a6e54df31dba6770f8a9cc05fa91aef1ebef8bdf4ca5cbee79f6c640784f9cdf",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0017",
+   "payload": {
+    "age_days": 180,
+    "claim_id": "CLM-0005",
+    "loss_cents": 740000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0005",
+    "status": "REGISTERED",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "a6e54df31dba6770f8a9cc05fa91aef1ebef8bdf4ca5cbee79f6c640784f9cdf",
+   "seq": 17,
+   "state_hash": "6ca64f72eff3754029bc4492e08111d1590af9b7473cc337cb6e845fd0015095",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0018",
+   "payload": {
+    "age_days": 180,
+    "claim_id": "CLM-0005",
+    "loss_cents": 740000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0005",
+    "status": "ASSESSING",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "6ca64f72eff3754029bc4492e08111d1590af9b7473cc337cb6e845fd0015095",
+   "seq": 18,
+   "state_hash": "d5d4bca13a213bc0aec6c5a1f93bbe1ea8de1f0d78261e62ed66c60f10fbb4dd",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0019",
+   "payload": {
+    "age_days": 181,
+    "claim_id": "CLM-0006",
+    "loss_cents": 95000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0006",
+    "status": "REGISTERED",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "d5d4bca13a213bc0aec6c5a1f93bbe1ea8de1f0d78261e62ed66c60f10fbb4dd",
+   "seq": 19,
+   "state_hash": "410573851f72c2e96c2ac0364498dfd17aec2fccba4192e455670c66da12b083",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0020",
+   "payload": {
+    "age_days": 181,
+    "claim_id": "CLM-0006",
+    "loss_cents": 95000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0006",
+    "status": "ASSESSING",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "410573851f72c2e96c2ac0364498dfd17aec2fccba4192e455670c66da12b083",
+   "seq": 20,
+   "state_hash": "10a913477166180e5bae9b28d727aaa4f8535a26d24235c025b80a7d0f07942d",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0021",
+   "payload": {
+    "age_days": 29,
+    "claim_id": "CLM-0007",
+    "loss_cents": 5500000,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0007",
+    "status": "REGISTERED",
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "10a913477166180e5bae9b28d727aaa4f8535a26d24235c025b80a7d0f07942d",
+   "seq": 21,
+   "state_hash": "10586e7a84989439fd8dbdded9bfd38bd3b14b234a7dcf9d552dc5a0981b3a28",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0022",
+   "payload": {
+    "age_days": 29,
+    "claim_id": "CLM-0007",
+    "loss_cents": 5500000,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0007",
+    "status": "ASSESSING",
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "10586e7a84989439fd8dbdded9bfd38bd3b14b234a7dcf9d552dc5a0981b3a28",
+   "seq": 22,
+   "state_hash": "cfbf4e191f0894cd544ede0a1c66f59c91b5c4e1123a0b722cd80e2597000346",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0023",
+   "payload": {
+    "age_days": 45,
+    "claim_id": "CLM-0008",
+    "loss_cents": 1000001,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0008",
+    "status": "REGISTERED",
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "cfbf4e191f0894cd544ede0a1c66f59c91b5c4e1123a0b722cd80e2597000346",
+   "seq": 23,
+   "state_hash": "c26fde4b92b80c6158987d2b21e65f8d92225434146c51ad506cd7ed693fa7d6",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0024",
+   "payload": {
+    "age_days": 45,
+    "claim_id": "CLM-0008",
+    "loss_cents": 1000001,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0008",
+    "status": "ASSESSING",
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "c26fde4b92b80c6158987d2b21e65f8d92225434146c51ad506cd7ed693fa7d6",
+   "seq": 24,
+   "state_hash": "80d7ef8290f690f1611c577359d680c29be48730c7cc97884febbd2b90743636",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0025",
+   "payload": {
+    "age_days": 30,
+    "claim_id": "CLM-0009",
+    "loss_cents": 400000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0009",
+    "status": "REGISTERED",
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "80d7ef8290f690f1611c577359d680c29be48730c7cc97884febbd2b90743636",
+   "seq": 25,
+   "state_hash": "02911e269740ff97c48648b3ca51230877a45ac47e6c83fbcd615c579d8cdf05",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0026",
+   "payload": {
+    "age_days": 30,
+    "claim_id": "CLM-0009",
+    "loss_cents": 400000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0009",
+    "status": "ASSESSING",
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "02911e269740ff97c48648b3ca51230877a45ac47e6c83fbcd615c579d8cdf05",
+   "seq": 26,
+   "state_hash": "8734807316aa89767a105a626c2cfb4b4dd052adb0cd05b5697fb39e2a0a4a79",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0027",
+   "payload": {
+    "age_days": 200,
+    "claim_id": "CLM-0010",
+    "loss_cents": 2600000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0010",
+    "status": "REGISTERED",
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "8734807316aa89767a105a626c2cfb4b4dd052adb0cd05b5697fb39e2a0a4a79",
+   "seq": 27,
+   "state_hash": "ad4b705fe14854140a32f626ca8a418dd417fe228d986458c6af386fc91b628a",
+   "state_type": "claim"
+  },
+  {
+   "address": "claim:0028",
+   "payload": {
+    "age_days": 200,
+    "claim_id": "CLM-0010",
+    "loss_cents": 2600000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0010",
+    "status": "ASSESSING",
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "ad4b705fe14854140a32f626ca8a418dd417fe228d986458c6af386fc91b628a",
+   "seq": 28,
+   "state_hash": "165d94ef851ad4090ee2f783c0c454a8925e1c3ece6556935d8391a96be13515",
+   "state_type": "claim"
+  },
+  {
+   "address": "recovery:0029",
+   "payload": {
+    "amount_cents": 3160000,
+    "claim_id": "CLM-0001",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0001",
+    "status": "BOOKED",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "165d94ef851ad4090ee2f783c0c454a8925e1c3ece6556935d8391a96be13515",
+   "seq": 29,
+   "state_hash": "9ab42e56fa03eb6795543bd36bf9200fddeea9c07de8db424dd795b51c808922",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0030",
+   "payload": {
+    "amount_cents": 1340000,
+    "claim_id": "CLM-0002",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0002",
+    "status": "BOOKED",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "9ab42e56fa03eb6795543bd36bf9200fddeea9c07de8db424dd795b51c808922",
+   "seq": 30,
+   "state_hash": "8824640cead95315600a3d5c4f373f284e2c58b1a1bde7c24050deb8a35ad1a0",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0031",
+   "payload": {
+    "amount_cents": 440000,
+    "claim_id": "CLM-0003",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0003",
+    "status": "BOOKED",
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "8824640cead95315600a3d5c4f373f284e2c58b1a1bde7c24050deb8a35ad1a0",
+   "seq": 31,
+   "state_hash": "eea23af2fb3864c4232e3b1e083fc92ca3c3ba749426b333b05672cdb7058f60",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0032",
+   "payload": {
+    "amount_cents": 607500,
+    "claim_id": "CLM-0004",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0004",
+    "status": "BOOKED",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "eea23af2fb3864c4232e3b1e083fc92ca3c3ba749426b333b05672cdb7058f60",
+   "seq": 32,
+   "state_hash": "9dc51f05677c55ef683cf9e0f3dd3763bd2e828bfda7c063342091ee3172e13e",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0033",
+   "payload": {
+    "amount_cents": 199500,
+    "claim_id": "CLM-0005",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0005",
+    "status": "BOOKED",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "9dc51f05677c55ef683cf9e0f3dd3763bd2e828bfda7c063342091ee3172e13e",
+   "seq": 33,
+   "state_hash": "cb32349ebf6303554b1a2bf99e4b883bdc97785211620655058cc8084427e07a",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0034",
+   "payload": {
+    "amount_cents": 6000,
+    "claim_id": "CLM-0006",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0006",
+    "status": "BOOKED",
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "cb32349ebf6303554b1a2bf99e4b883bdc97785211620655058cc8084427e07a",
+   "seq": 34,
+   "state_hash": "e5c8ca010aa0ab52bae415c3d882f33f567cc36bde2e83e4d360d2cd70097fcf",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0035",
+   "payload": {
+    "amount_cents": 2750000,
+    "claim_id": "CLM-0007",
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0007",
+    "status": "BOOKED",
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "e5c8ca010aa0ab52bae415c3d882f33f567cc36bde2e83e4d360d2cd70097fcf",
+   "seq": 35,
+   "state_hash": "c10b0649d385cf96a358e8600def256d88d4a85b6909c740d78e3fb892e2cb02",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0036",
+   "payload": {
+    "amount_cents": 500000,
+    "claim_id": "CLM-0008",
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0008",
+    "status": "BOOKED",
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "c10b0649d385cf96a358e8600def256d88d4a85b6909c740d78e3fb892e2cb02",
+   "seq": 36,
+   "state_hash": "7c3fa39d7d8965f03007fbf786a8f326cc5417142addf8a63401871cfa1ea1c0",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0037",
+   "payload": {
+    "amount_cents": 57000,
+    "claim_id": "CLM-0009",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0009",
+    "status": "BOOKED",
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "7c3fa39d7d8965f03007fbf786a8f326cc5417142addf8a63401871cfa1ea1c0",
+   "seq": 37,
+   "state_hash": "e0787dd6c3ed6f5662b72c623c643e7c6d445f4f8463c3fabb50d7f8b445920d",
+   "state_type": "recovery"
+  },
+  {
+   "address": "recovery:0038",
+   "payload": {
+    "amount_cents": 387000,
+    "claim_id": "CLM-0010",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0010",
+    "status": "BOOKED",
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "e0787dd6c3ed6f5662b72c623c643e7c6d445f4f8463c3fabb50d7f8b445920d",
+   "seq": 38,
+   "state_hash": "c613e3849a2dd37057c3cb9a72747be0883ea1c78c8dadf837a640d0caa65a31",
+   "state_type": "recovery"
+  },
+  {
+   "address": "voucher:0039",
+   "payload": {
+    "amount_cents": 3160000,
+    "claim_id": "CLM-0001",
+    "issued_seq": 501,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "f0aee72ef86855ef348e0128663f35e6f573358331d624bf600a5460b89f3b63",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0001"
+   },
+   "prev_hash": "c613e3849a2dd37057c3cb9a72747be0883ea1c78c8dadf837a640d0caa65a31",
+   "seq": 39,
+   "state_hash": "def0f75f2ceef0884b032c74b5631820e4d2ef7e64599407ec19641eeeb7e065",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0040",
+   "payload": {
+    "amount_cents": 1340000,
+    "claim_id": "CLM-0002",
+    "issued_seq": 502,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "11cfb92855e11fa7809d8c39b9f8909d6d20698e43bf776af43ee78b4cee7a6f",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0002"
+   },
+   "prev_hash": "def0f75f2ceef0884b032c74b5631820e4d2ef7e64599407ec19641eeeb7e065",
+   "seq": 40,
+   "state_hash": "db43a4a929a8bdb61c78a95c146ace98ddd13c5bf89f77c491ddff5e6509bf2c",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0041",
+   "payload": {
+    "amount_cents": 264000,
+    "claim_id": "CLM-0003",
+    "issued_seq": 503,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "721b65d93de3cdaa0ca7db5a27cb6c86c0a1fdfe4d6fe33d3442ac9469234412",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0003"
+   },
+   "prev_hash": "db43a4a929a8bdb61c78a95c146ace98ddd13c5bf89f77c491ddff5e6509bf2c",
+   "seq": 41,
+   "state_hash": "cd13394b3064950527c5ab6158cd1db461310dbc2110854dbda4f86661c40545",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0042",
+   "payload": {
+    "amount_cents": 176000,
+    "claim_id": "CLM-0003",
+    "issued_seq": 604,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "3aac6e07f75485194319dd19f873adb7fe8d804db7c77b9a2ff8ebb734600e7a",
+    "status": "ISSUED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0004"
+   },
+   "prev_hash": "cd13394b3064950527c5ab6158cd1db461310dbc2110854dbda4f86661c40545",
+   "seq": 42,
+   "state_hash": "ecb8fcd1aec2042118a7abd1d1760f41c015f1453f61b534402a62021416acef",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0043",
+   "payload": {
+    "amount_cents": 607500,
+    "claim_id": "CLM-0004",
+    "issued_seq": 505,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "f5bd207c7c5347dc1669a75ae494c10d7b5972d9998492268563304861cc5d44",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0005"
+   },
+   "prev_hash": "ecb8fcd1aec2042118a7abd1d1760f41c015f1453f61b534402a62021416acef",
+   "seq": 43,
+   "state_hash": "994b1e6c1c8377968e17eab70d3551e501b6f5f30573721c6372b959face6676",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0044",
+   "payload": {
+    "amount_cents": 199500,
+    "claim_id": "CLM-0005",
+    "issued_seq": 506,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "13c31dba110e66b7eb982926f7bab33616395978c5fdda1b273cf3e95fff996a",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0006"
+   },
+   "prev_hash": "994b1e6c1c8377968e17eab70d3551e501b6f5f30573721c6372b959face6676",
+   "seq": 44,
+   "state_hash": "7bba3d8e89e2da5050cbedef6532729f635ae8ddc0e92cdcb15865eac1e38077",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0045",
+   "payload": {
+    "amount_cents": 3600,
+    "claim_id": "CLM-0006",
+    "issued_seq": 507,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "a404706e9cf98279deaa5263d31dfec8340c46dafc9d9ae3c877ecf5f2e2d6de",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0007"
+   },
+   "prev_hash": "7bba3d8e89e2da5050cbedef6532729f635ae8ddc0e92cdcb15865eac1e38077",
+   "seq": 45,
+   "state_hash": "77d2bb2211c4c353c90cd6f18f36ddfb42d0bd5361fc1f5f94cdeec4b80e6e4e",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0046",
+   "payload": {
+    "amount_cents": 2400,
+    "claim_id": "CLM-0006",
+    "issued_seq": 608,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "360a91a28a46b67996be79f682832bbcb12ede839038c1f24a05132eb4ec012c",
+    "status": "ISSUED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0008"
+   },
+   "prev_hash": "77d2bb2211c4c353c90cd6f18f36ddfb42d0bd5361fc1f5f94cdeec4b80e6e4e",
+   "seq": 46,
+   "state_hash": "32423ee14bbbe70a9245be3af8d16fff7a94081f2a6d2f914845f9d5166586c0",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0047",
+   "payload": {
+    "amount_cents": 2750000,
+    "claim_id": "CLM-0007",
+    "issued_seq": 509,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "signature": "dac846aba5404094f8bf372972029d000d54a4e8169dde47b7301764819023a5",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0003",
+    "voucher_id": "VCH-0009"
+   },
+   "prev_hash": "32423ee14bbbe70a9245be3af8d16fff7a94081f2a6d2f914845f9d5166586c0",
+   "seq": 47,
+   "state_hash": "99674265f304a1c3258125ca9b61ea52b1bc6885084fa4d759cd4e3f5627297c",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0048",
+   "payload": {
+    "amount_cents": 500000,
+    "claim_id": "CLM-0008",
+    "issued_seq": 510,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "signature": "6751868e203cfdd6b0b516efb5b20a7f233451ee5836360cf6e2bd843d5ce046",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0003",
+    "voucher_id": "VCH-0010"
+   },
+   "prev_hash": "99674265f304a1c3258125ca9b61ea52b1bc6885084fa4d759cd4e3f5627297c",
+   "seq": 48,
+   "state_hash": "fa6f0c5d532d26f9a6c0415a3f527780ba0be64cd1055f08047e55285ecb3d21",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0049",
+   "payload": {
+    "amount_cents": 34200,
+    "claim_id": "CLM-0009",
+    "issued_seq": 511,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "7d723f4cae0f6a36d12bdcf7a09d3a847d0c276e7fe8a52b7b0ff082e37dc6c3",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0004",
+    "voucher_id": "VCH-0011"
+   },
+   "prev_hash": "fa6f0c5d532d26f9a6c0415a3f527780ba0be64cd1055f08047e55285ecb3d21",
+   "seq": 49,
+   "state_hash": "8bcaf2e11f2e93a4860fedfc5b19b56b2a834dd70d11e67bdf51bbe3eb94ce4a",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0050",
+   "payload": {
+    "amount_cents": 22800,
+    "claim_id": "CLM-0009",
+    "issued_seq": 612,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "9fa1506b9baab3db598fc14d94ee0e53911e5d33bc40e9768c3ef18814661a5e",
+    "status": "ISSUED",
+    "treaty_id": "T-0004",
+    "voucher_id": "VCH-0012"
+   },
+   "prev_hash": "8bcaf2e11f2e93a4860fedfc5b19b56b2a834dd70d11e67bdf51bbe3eb94ce4a",
+   "seq": 50,
+   "state_hash": "82e2c97d16cf02f87c6378ddf1ef1ada99d249b8fe7914d948bc30a4953b5f06",
+   "state_type": "voucher"
+  },
+  {
+   "address": "voucher:0051",
+   "payload": {
+    "amount_cents": 387000,
+    "claim_id": "CLM-0010",
+    "issued_seq": 513,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "4fb648593b722acff37e3eafd0b5f157d8ab97776222fd11f7b2b3587f4831bd",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0004",
+    "voucher_id": "VCH-0013"
+   },
+   "prev_hash": "82e2c97d16cf02f87c6378ddf1ef1ada99d249b8fe7914d948bc30a4953b5f06",
+   "seq": 51,
+   "state_hash": "f8502b94871d0aabc84d37732c1b927bc9d3d0e6f848757149ec6924b54c7b41",
+   "state_type": "voucher"
+  },
+  {
+   "address": "net:0052",
+   "payload": {
+    "arrears_cents": 120000,
+    "deposit_cents": 250000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 25,
+    "fee_cents": 12350,
+    "net_cents": 4557650,
+    "net_id": "NET-0001",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_cents": 4940000,
+    "treaty_id": "T-0001"
+   },
+   "prev_hash": "f8502b94871d0aabc84d37732c1b927bc9d3d0e6f848757149ec6924b54c7b41",
+   "seq": 52,
+   "state_hash": "579bf50c27ec0cbae57efd549b76b45d7a67973ad4225db3d794f622300b8641",
+   "state_type": "net"
+  },
+  {
+   "address": "net:0053",
+   "payload": {
+    "arrears_cents": 45000,
+    "deposit_cents": 100000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 30,
+    "fee_cents": 2439,
+    "net_cents": 665561,
+    "net_id": "NET-0002",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_cents": 813000,
+    "treaty_id": "T-0002"
+   },
+   "prev_hash": "579bf50c27ec0cbae57efd549b76b45d7a67973ad4225db3d794f622300b8641",
+   "seq": 53,
+   "state_hash": "cf135d72fb9acf89ca3b2fff65394fc70e6c4f8607c8800dfd526ba45e8860fc",
+   "state_type": "net"
+  },
+  {
+   "address": "net:0054",
+   "payload": {
+    "arrears_cents": 0,
+    "deposit_cents": 50000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 20,
+    "fee_cents": 6500,
+    "net_cents": 3193500,
+    "net_id": "NET-0003",
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "recovery_cents": 3250000,
+    "treaty_id": "T-0003"
+   },
+   "prev_hash": "cf135d72fb9acf89ca3b2fff65394fc70e6c4f8607c8800dfd526ba45e8860fc",
+   "seq": 54,
+   "state_hash": "b1b9945ce8679ff356584f877baafb7dc75ef10d5f13d1bee1b8bc3148c4c865",
+   "state_type": "net"
+  },
+  {
+   "address": "net:0055",
+   "payload": {
+    "arrears_cents": 8000,
+    "deposit_cents": 20000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 35,
+    "fee_cents": 1554,
+    "net_cents": 414446,
+    "net_id": "NET-0004",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_cents": 444000,
+    "treaty_id": "T-0004"
+   },
+   "prev_hash": "b1b9945ce8679ff356584f877baafb7dc75ef10d5f13d1bee1b8bc3148c4c865",
+   "seq": 55,
+   "state_hash": "7f559ee959372e59c0a4f2344dee103c3abcd595d1dc6ba6a9ba8fc09d376312",
+   "state_type": "net"
+  }
+ ],
+ "meta": {
+  "chain": "sawtooth",
+  "closing_balances": {
+   "ACCT-BRK-01": 10000000,
+   "ACCT-CASH": 5000000,
+   "ACCT-CED-01": 67830457,
+   "ACCT-CED-02": 39693500,
+   "ACCT-RE-01": 52476043,
+   "ACCT-RE-02": 20000000
+  },
+  "family": "reinledger",
+  "height": 55,
+  "merkle_root": "b93f9b3b2790f06af0f4a6102b3d4ba511507ec9afcad322d603022667259cdd",
+  "opening_balances": {
+   "ACCT-BRK-01": 10000000,
+   "ACCT-CASH": 5000000,
+   "ACCT-CED-01": 50000000,
+   "ACCT-CED-02": 30000000,
+   "ACCT-RE-01": 80000000,
+   "ACCT-RE-02": 20000000
+  },
+  "recovery_total_cents": 9447000,
+  "sawtooth_version": "1.2",
+  "seed": 20261228,
+  "voucher_confirmed_total_cents": 9245800
+ },
+ "txs": [
+  {
+   "action": "create",
+   "address": "treaty:0001",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 100000,
+    "limit_cents": 9000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 3750,
+    "status": "FROZEN",
+    "stop_loss_cents": 25000000,
+    "treaty_id": "T-0001",
+    "version": 1
+   },
+   "seq": 1,
+   "state_type": "treaty",
+   "tx_id": "TX-0001"
+  },
+  {
+   "action": "amend",
+   "address": "treaty:0002",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 100000,
+    "limit_cents": 12000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 4000,
+    "status": "FROZEN",
+    "stop_loss_cents": 25000000,
+    "treaty_id": "T-0001",
+    "version": 2
+   },
+   "seq": 2,
+   "state_type": "treaty",
+   "tx_id": "TX-0002"
+  },
+  {
+   "action": "create",
+   "address": "treaty:0003",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 50000,
+    "limit_cents": 5000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 2500,
+    "status": "FROZEN",
+    "stop_loss_cents": 12000000,
+    "treaty_id": "T-0002",
+    "version": 1
+   },
+   "seq": 3,
+   "state_type": "treaty",
+   "tx_id": "TX-0003"
+  },
+  {
+   "action": "amend",
+   "address": "treaty:0004",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 50000,
+    "limit_cents": 6000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 3000,
+    "status": "FROZEN",
+    "stop_loss_cents": 15000000,
+    "treaty_id": "T-0002",
+    "version": 2
+   },
+   "seq": 4,
+   "state_type": "treaty",
+   "tx_id": "TX-0004"
+  },
+  {
+   "action": "amend",
+   "address": "treaty:0005",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 75000,
+    "limit_cents": 6000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 3000,
+    "status": "FROZEN",
+    "stop_loss_cents": 15000000,
+    "treaty_id": "T-0002",
+    "version": 3
+   },
+   "seq": 5,
+   "state_type": "treaty",
+   "tx_id": "TX-0005"
+  },
+  {
+   "action": "create",
+   "address": "treaty:0006",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 0,
+    "limit_cents": 4000000,
+    "participants": [
+     "CED-02",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 5000,
+    "status": "FROZEN",
+    "stop_loss_cents": 20000000,
+    "treaty_id": "T-0003",
+    "version": 1
+   },
+   "seq": 6,
+   "state_type": "treaty",
+   "tx_id": "TX-0006"
+  },
+  {
+   "action": "create",
+   "address": "treaty:0007",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 20000,
+    "limit_cents": 2000000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 1250,
+    "status": "FROZEN",
+    "stop_loss_cents": 6000000,
+    "treaty_id": "T-0004",
+    "version": 1
+   },
+   "seq": 7,
+   "state_type": "treaty",
+   "tx_id": "TX-0007"
+  },
+  {
+   "action": "amend",
+   "address": "treaty:0008",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "treatyd",
+   "payload": {
+    "attachment_cents": 20000,
+    "limit_cents": 2500000,
+    "participants": [
+     "CED-01",
+     "RE-01",
+     "BRK-01"
+    ],
+    "share_bps": 1500,
+    "status": "FROZEN",
+    "stop_loss_cents": 7500000,
+    "treaty_id": "T-0004",
+    "version": 2
+   },
+   "seq": 8,
+   "state_type": "treaty",
+   "tx_id": "TX-0008"
+  },
+  {
+   "action": "register",
+   "address": "claim:0009",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 12,
+    "claim_id": "CLM-0001",
+    "loss_cents": 8000000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0001",
+    "status": "REGISTERED",
+    "treaty_id": "T-0001"
+   },
+   "seq": 9,
+   "state_type": "claim",
+   "tx_id": "TX-0009"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0010",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 12,
+    "claim_id": "CLM-0001",
+    "loss_cents": 8000000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0001",
+    "status": "ASSESSING",
+    "treaty_id": "T-0001"
+   },
+   "seq": 10,
+   "state_type": "claim",
+   "tx_id": "TX-0010"
+  },
+  {
+   "action": "register",
+   "address": "claim:0011",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 31,
+    "claim_id": "CLM-0002",
+    "loss_cents": 3450000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0002",
+    "status": "REGISTERED",
+    "treaty_id": "T-0001"
+   },
+   "seq": 11,
+   "state_type": "claim",
+   "tx_id": "TX-0011"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0012",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 31,
+    "claim_id": "CLM-0002",
+    "loss_cents": 3450000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0002",
+    "status": "ASSESSING",
+    "treaty_id": "T-0001"
+   },
+   "seq": 12,
+   "state_type": "claim",
+   "tx_id": "TX-0012"
+  },
+  {
+   "action": "register",
+   "address": "claim:0013",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 90,
+    "claim_id": "CLM-0003",
+    "loss_cents": 1200000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0003",
+    "status": "REGISTERED",
+    "treaty_id": "T-0001"
+   },
+   "seq": 13,
+   "state_type": "claim",
+   "tx_id": "TX-0013"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0014",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 90,
+    "claim_id": "CLM-0003",
+    "loss_cents": 1200000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0003",
+    "status": "ASSESSING",
+    "treaty_id": "T-0001"
+   },
+   "seq": 14,
+   "state_type": "claim",
+   "tx_id": "TX-0014"
+  },
+  {
+   "action": "register",
+   "address": "claim:0015",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 91,
+    "claim_id": "CLM-0004",
+    "loss_cents": 2100000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0004",
+    "status": "REGISTERED",
+    "treaty_id": "T-0002"
+   },
+   "seq": 15,
+   "state_type": "claim",
+   "tx_id": "TX-0015"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0016",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 91,
+    "claim_id": "CLM-0004",
+    "loss_cents": 2100000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0004",
+    "status": "ASSESSING",
+    "treaty_id": "T-0002"
+   },
+   "seq": 16,
+   "state_type": "claim",
+   "tx_id": "TX-0016"
+  },
+  {
+   "action": "register",
+   "address": "claim:0017",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 180,
+    "claim_id": "CLM-0005",
+    "loss_cents": 740000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0005",
+    "status": "REGISTERED",
+    "treaty_id": "T-0002"
+   },
+   "seq": 17,
+   "state_type": "claim",
+   "tx_id": "TX-0017"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0018",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 180,
+    "claim_id": "CLM-0005",
+    "loss_cents": 740000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0005",
+    "status": "ASSESSING",
+    "treaty_id": "T-0002"
+   },
+   "seq": 18,
+   "state_type": "claim",
+   "tx_id": "TX-0018"
+  },
+  {
+   "action": "register",
+   "address": "claim:0019",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 181,
+    "claim_id": "CLM-0006",
+    "loss_cents": 95000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0006",
+    "status": "REGISTERED",
+    "treaty_id": "T-0002"
+   },
+   "seq": 19,
+   "state_type": "claim",
+   "tx_id": "TX-0019"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0020",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 181,
+    "claim_id": "CLM-0006",
+    "loss_cents": 95000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0006",
+    "status": "ASSESSING",
+    "treaty_id": "T-0002"
+   },
+   "seq": 20,
+   "state_type": "claim",
+   "tx_id": "TX-0020"
+  },
+  {
+   "action": "register",
+   "address": "claim:0021",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 29,
+    "claim_id": "CLM-0007",
+    "loss_cents": 5500000,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0007",
+    "status": "REGISTERED",
+    "treaty_id": "T-0003"
+   },
+   "seq": 21,
+   "state_type": "claim",
+   "tx_id": "TX-0021"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0022",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 29,
+    "claim_id": "CLM-0007",
+    "loss_cents": 5500000,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0007",
+    "status": "ASSESSING",
+    "treaty_id": "T-0003"
+   },
+   "seq": 22,
+   "state_type": "claim",
+   "tx_id": "TX-0022"
+  },
+  {
+   "action": "register",
+   "address": "claim:0023",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 45,
+    "claim_id": "CLM-0008",
+    "loss_cents": 1000001,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0008",
+    "status": "REGISTERED",
+    "treaty_id": "T-0003"
+   },
+   "seq": 23,
+   "state_type": "claim",
+   "tx_id": "TX-0023"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0024",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 45,
+    "claim_id": "CLM-0008",
+    "loss_cents": 1000001,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0008",
+    "status": "ASSESSING",
+    "treaty_id": "T-0003"
+   },
+   "seq": 24,
+   "state_type": "claim",
+   "tx_id": "TX-0024"
+  },
+  {
+   "action": "register",
+   "address": "claim:0025",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 30,
+    "claim_id": "CLM-0009",
+    "loss_cents": 400000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0009",
+    "status": "REGISTERED",
+    "treaty_id": "T-0004"
+   },
+   "seq": 25,
+   "state_type": "claim",
+   "tx_id": "TX-0025"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0026",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 30,
+    "claim_id": "CLM-0009",
+    "loss_cents": 400000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0009",
+    "status": "ASSESSING",
+    "treaty_id": "T-0004"
+   },
+   "seq": 26,
+   "state_type": "claim",
+   "tx_id": "TX-0026"
+  },
+  {
+   "action": "register",
+   "address": "claim:0027",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 200,
+    "claim_id": "CLM-0010",
+    "loss_cents": 2600000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0010",
+    "status": "REGISTERED",
+    "treaty_id": "T-0004"
+   },
+   "seq": 27,
+   "state_type": "claim",
+   "tx_id": "TX-0027"
+  },
+  {
+   "action": "assess",
+   "address": "claim:0028",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "claimd",
+   "payload": {
+    "age_days": 200,
+    "claim_id": "CLM-0010",
+    "loss_cents": 2600000,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "report_no": "RPT-2026-0010",
+    "status": "ASSESSING",
+    "treaty_id": "T-0004"
+   },
+   "seq": 28,
+   "state_type": "claim",
+   "tx_id": "TX-0028"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0029",
+   "amount_cents": 3160000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 3160000,
+    "claim_id": "CLM-0001",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0001",
+    "status": "BOOKED",
+    "treaty_id": "T-0001"
+   },
+   "seq": 29,
+   "state_type": "recovery",
+   "tx_id": "TX-0029"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0030",
+   "amount_cents": 1340000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 1340000,
+    "claim_id": "CLM-0002",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0002",
+    "status": "BOOKED",
+    "treaty_id": "T-0001"
+   },
+   "seq": 30,
+   "state_type": "recovery",
+   "tx_id": "TX-0030"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0031",
+   "amount_cents": 440000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 440000,
+    "claim_id": "CLM-0003",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0003",
+    "status": "BOOKED",
+    "treaty_id": "T-0001"
+   },
+   "seq": 31,
+   "state_type": "recovery",
+   "tx_id": "TX-0031"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0032",
+   "amount_cents": 607500,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 607500,
+    "claim_id": "CLM-0004",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0004",
+    "status": "BOOKED",
+    "treaty_id": "T-0002"
+   },
+   "seq": 32,
+   "state_type": "recovery",
+   "tx_id": "TX-0032"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0033",
+   "amount_cents": 199500,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 199500,
+    "claim_id": "CLM-0005",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0005",
+    "status": "BOOKED",
+    "treaty_id": "T-0002"
+   },
+   "seq": 33,
+   "state_type": "recovery",
+   "tx_id": "TX-0033"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0034",
+   "amount_cents": 6000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 6000,
+    "claim_id": "CLM-0006",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0006",
+    "status": "BOOKED",
+    "treaty_id": "T-0002"
+   },
+   "seq": 34,
+   "state_type": "recovery",
+   "tx_id": "TX-0034"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0035",
+   "amount_cents": 2750000,
+   "credit_account": "ACCT-CED-02",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 2750000,
+    "claim_id": "CLM-0007",
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0007",
+    "status": "BOOKED",
+    "treaty_id": "T-0003"
+   },
+   "seq": 35,
+   "state_type": "recovery",
+   "tx_id": "TX-0035"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0036",
+   "amount_cents": 500000,
+   "credit_account": "ACCT-CED-02",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 500000,
+    "claim_id": "CLM-0008",
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0008",
+    "status": "BOOKED",
+    "treaty_id": "T-0003"
+   },
+   "seq": 36,
+   "state_type": "recovery",
+   "tx_id": "TX-0036"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0037",
+   "amount_cents": 57000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 57000,
+    "claim_id": "CLM-0009",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0009",
+    "status": "BOOKED",
+    "treaty_id": "T-0004"
+   },
+   "seq": 37,
+   "state_type": "recovery",
+   "tx_id": "TX-0037"
+  },
+  {
+   "action": "book_recovery",
+   "address": "recovery:0038",
+   "amount_cents": 387000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 387000,
+    "claim_id": "CLM-0010",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_id": "REC-0010",
+    "status": "BOOKED",
+    "treaty_id": "T-0004"
+   },
+   "seq": 38,
+   "state_type": "recovery",
+   "tx_id": "TX-0038"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0039",
+   "amount_cents": 3160000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 3160000,
+    "claim_id": "CLM-0001",
+    "issued_seq": 501,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "f0aee72ef86855ef348e0128663f35e6f573358331d624bf600a5460b89f3b63",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0001"
+   },
+   "seq": 39,
+   "state_type": "voucher",
+   "tx_id": "TX-0039"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0040",
+   "amount_cents": 1340000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 1340000,
+    "claim_id": "CLM-0002",
+    "issued_seq": 502,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "11cfb92855e11fa7809d8c39b9f8909d6d20698e43bf776af43ee78b4cee7a6f",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0002"
+   },
+   "seq": 40,
+   "state_type": "voucher",
+   "tx_id": "TX-0040"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0041",
+   "amount_cents": 264000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 264000,
+    "claim_id": "CLM-0003",
+    "issued_seq": 503,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "721b65d93de3cdaa0ca7db5a27cb6c86c0a1fdfe4d6fe33d3442ac9469234412",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0003"
+   },
+   "seq": 41,
+   "state_type": "voucher",
+   "tx_id": "TX-0041"
+  },
+  {
+   "action": "issue_voucher",
+   "address": "voucher:0042",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "netd",
+   "payload": {
+    "amount_cents": 176000,
+    "claim_id": "CLM-0003",
+    "issued_seq": 604,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "3aac6e07f75485194319dd19f873adb7fe8d804db7c77b9a2ff8ebb734600e7a",
+    "status": "ISSUED",
+    "treaty_id": "T-0001",
+    "voucher_id": "VCH-0004"
+   },
+   "seq": 42,
+   "state_type": "voucher",
+   "tx_id": "TX-0042"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0043",
+   "amount_cents": 607500,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 607500,
+    "claim_id": "CLM-0004",
+    "issued_seq": 505,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "f5bd207c7c5347dc1669a75ae494c10d7b5972d9998492268563304861cc5d44",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0005"
+   },
+   "seq": 43,
+   "state_type": "voucher",
+   "tx_id": "TX-0043"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0044",
+   "amount_cents": 199500,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 199500,
+    "claim_id": "CLM-0005",
+    "issued_seq": 506,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "13c31dba110e66b7eb982926f7bab33616395978c5fdda1b273cf3e95fff996a",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0006"
+   },
+   "seq": 44,
+   "state_type": "voucher",
+   "tx_id": "TX-0044"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0045",
+   "amount_cents": 3600,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 3600,
+    "claim_id": "CLM-0006",
+    "issued_seq": 507,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "a404706e9cf98279deaa5263d31dfec8340c46dafc9d9ae3c877ecf5f2e2d6de",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0007"
+   },
+   "seq": 45,
+   "state_type": "voucher",
+   "tx_id": "TX-0045"
+  },
+  {
+   "action": "issue_voucher",
+   "address": "voucher:0046",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "netd",
+   "payload": {
+    "amount_cents": 2400,
+    "claim_id": "CLM-0006",
+    "issued_seq": 608,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "360a91a28a46b67996be79f682832bbcb12ede839038c1f24a05132eb4ec012c",
+    "status": "ISSUED",
+    "treaty_id": "T-0002",
+    "voucher_id": "VCH-0008"
+   },
+   "seq": 46,
+   "state_type": "voucher",
+   "tx_id": "TX-0046"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0047",
+   "amount_cents": 2750000,
+   "credit_account": "ACCT-CED-02",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 2750000,
+    "claim_id": "CLM-0007",
+    "issued_seq": 509,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "signature": "dac846aba5404094f8bf372972029d000d54a4e8169dde47b7301764819023a5",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0003",
+    "voucher_id": "VCH-0009"
+   },
+   "seq": 47,
+   "state_type": "voucher",
+   "tx_id": "TX-0047"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0048",
+   "amount_cents": 500000,
+   "credit_account": "ACCT-CED-02",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 500000,
+    "claim_id": "CLM-0008",
+    "issued_seq": 510,
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "signature": "6751868e203cfdd6b0b516efb5b20a7f233451ee5836360cf6e2bd843d5ce046",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0003",
+    "voucher_id": "VCH-0010"
+   },
+   "seq": 48,
+   "state_type": "voucher",
+   "tx_id": "TX-0048"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0049",
+   "amount_cents": 34200,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 34200,
+    "claim_id": "CLM-0009",
+    "issued_seq": 511,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "7d723f4cae0f6a36d12bdcf7a09d3a847d0c276e7fe8a52b7b0ff082e37dc6c3",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0004",
+    "voucher_id": "VCH-0011"
+   },
+   "seq": 49,
+   "state_type": "voucher",
+   "tx_id": "TX-0049"
+  },
+  {
+   "action": "issue_voucher",
+   "address": "voucher:0050",
+   "amount_cents": 0,
+   "credit_account": null,
+   "debit_account": null,
+   "family": "netd",
+   "payload": {
+    "amount_cents": 22800,
+    "claim_id": "CLM-0009",
+    "issued_seq": 612,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "9fa1506b9baab3db598fc14d94ee0e53911e5d33bc40e9768c3ef18814661a5e",
+    "status": "ISSUED",
+    "treaty_id": "T-0004",
+    "voucher_id": "VCH-0012"
+   },
+   "seq": 50,
+   "state_type": "voucher",
+   "tx_id": "TX-0050"
+  },
+  {
+   "action": "upgrade_voucher",
+   "address": "voucher:0051",
+   "amount_cents": 387000,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "amount_cents": 387000,
+    "claim_id": "CLM-0010",
+    "issued_seq": 513,
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "signature": "4fb648593b722acff37e3eafd0b5f157d8ab97776222fd11f7b2b3587f4831bd",
+    "status": "CONFIRMED",
+    "treaty_id": "T-0004",
+    "voucher_id": "VCH-0013"
+   },
+   "seq": 51,
+   "state_type": "voucher",
+   "tx_id": "TX-0051"
+  },
+  {
+   "action": "settle_net",
+   "address": "net:0052",
+   "amount_cents": 4557650,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "arrears_cents": 120000,
+    "deposit_cents": 250000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 25,
+    "fee_cents": 12350,
+    "net_cents": 4557650,
+    "net_id": "NET-0001",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_cents": 4940000,
+    "treaty_id": "T-0001"
+   },
+   "seq": 52,
+   "state_type": "net",
+   "tx_id": "TX-0052"
+  },
+  {
+   "action": "settle_net",
+   "address": "net:0053",
+   "amount_cents": 665561,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "arrears_cents": 45000,
+    "deposit_cents": 100000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 30,
+    "fee_cents": 2439,
+    "net_cents": 665561,
+    "net_id": "NET-0002",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_cents": 813000,
+    "treaty_id": "T-0002"
+   },
+   "seq": 53,
+   "state_type": "net",
+   "tx_id": "TX-0053"
+  },
+  {
+   "action": "settle_net",
+   "address": "net:0054",
+   "amount_cents": 3193500,
+   "credit_account": "ACCT-CED-02",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "arrears_cents": 0,
+    "deposit_cents": 50000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 20,
+    "fee_cents": 6500,
+    "net_cents": 3193500,
+    "net_id": "NET-0003",
+    "participants": [
+     "CED-02",
+     "RE-01"
+    ],
+    "recovery_cents": 3250000,
+    "treaty_id": "T-0003"
+   },
+   "seq": 54,
+   "state_type": "net",
+   "tx_id": "TX-0054"
+  },
+  {
+   "action": "settle_net",
+   "address": "net:0055",
+   "amount_cents": 414446,
+   "credit_account": "ACCT-CED-01",
+   "debit_account": "ACCT-RE-01",
+   "family": "netd",
+   "payload": {
+    "arrears_cents": 8000,
+    "deposit_cents": 20000,
+    "direction": "RECEIVABLE",
+    "fee_bps": 35,
+    "fee_cents": 1554,
+    "net_cents": 414446,
+    "net_id": "NET-0004",
+    "participants": [
+     "CED-01",
+     "RE-01"
+    ],
+    "recovery_cents": 444000,
+    "treaty_id": "T-0004"
+   },
+   "seq": 55,
+   "state_type": "net",
+   "tx_id": "TX-0055"
+  }
+ ]
+}

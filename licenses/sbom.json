@@ -1,0 +1,234 @@
+{
+ "components": [
+  {
+   "bundled": true,
+   "license": "Python-2.0+Debian-DFSG",
+   "name": "python:3.11-slim-bookworm",
+   "scope": "base-image",
+   "sha256": "sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254",
+   "source": "https://hub.docker.com/_/python",
+   "version": "3.11-slim-bookworm"
+  },
+  {
+   "bundled": true,
+   "license": "PSF-2.0",
+   "name": "Python",
+   "scope": "base-image-runtime",
+   "sha256": "inside-base-image",
+   "source": "https://www.python.org/",
+   "version": "3.11.18"
+  },
+  {
+   "bundled": true,
+   "license": "Public-Domain",
+   "name": "SQLite",
+   "scope": "base-image-runtime",
+   "sha256": "inside-base-image",
+   "source": "https://www.sqlite.org/",
+   "version": "3.40.1"
+  },
+  {
+   "bundled": true,
+   "license": "Debian-DFSG",
+   "name": "Debian GNU/Linux",
+   "scope": "base-image-os",
+   "sha256": "sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254",
+   "source": "https://www.debian.org/legal/licenses/",
+   "version": "12-bookworm-slim"
+  },
+  {
+   "bundled": false,
+   "license": "Apache-2.0",
+   "name": "R3 Corda",
+   "scope": "design-reference",
+   "sha256": "not-bundled",
+   "source": "https://github.com/corda/corda",
+   "version": "4.11"
+  },
+  {
+   "bundled": false,
+   "license": "Apache-2.0",
+   "name": "Hyperledger Sawtooth",
+   "scope": "design-reference",
+   "sha256": "not-bundled",
+   "source": "https://github.com/hyperledger/sawtooth-core",
+   "version": "1.2"
+  },
+  {
+   "bundled": true,
+   "license": "Apache-2.0",
+   "name": "reinledger-benchmark",
+   "scope": "first-party",
+   "sha256": "per-file",
+   "source": "first-party-repository",
+   "version": "1.0.0"
+  }
+ ],
+ "file_count": 31,
+ "files": [
+  {
+   "bytes": 741,
+   "path": "harbor/reinledger/environment/app/corda/config/corda.conf",
+   "sha256": "a6343d434cdaba0c907c824efa180955f11526a88fb0667ebd8b6c79c29fb0cb"
+  },
+  {
+   "bytes": 343,
+   "path": "harbor/reinledger/environment/app/corda/kotlin/skeletons/ReinFlowSkeleton.kt",
+   "sha256": "7caa56d42ae6868ef605a78efd617d3c43003181bba82e9446c28c7453011ea3"
+  },
+  {
+   "bytes": 392,
+   "path": "harbor/reinledger/environment/app/corda/kotlin/skeletons/ReinStateSkeleton.kt",
+   "sha256": "ac5f6c3994919f36b6277ae2697d87563ab14b1b0f79bacb0440844488b7708a"
+  },
+  {
+   "bytes": 54,
+   "path": "harbor/reinledger/environment/app/legacy/__init__.py",
+   "sha256": "05bcdf7836747860d6c1d10c65912ec917b6b2ca21d3e5f08d751bc99aa7ef4b"
+  },
+  {
+   "bytes": 56508,
+   "path": "harbor/reinledger/environment/app/legacy/chain_kv.json",
+   "sha256": "f5850e04498bb2d8cdd12f52db84cb53bda2012739208e02e24c51c280868abb"
+  },
+  {
+   "bytes": 36,
+   "path": "harbor/reinledger/environment/app/legacy/processors/__init__.py",
+   "sha256": "32ee4f5d480f9c21bfbc37738725305e6901e1bb476c4e3529277fc1b81d9acf"
+  },
+  {
+   "bytes": 588,
+   "path": "harbor/reinledger/environment/app/legacy/processors/claimd.py",
+   "sha256": "6e4e130ec261e075f187679c59d0d7bf88ba3f4c3def11fc39b46ce3d11c8cbf"
+  },
+  {
+   "bytes": 646,
+   "path": "harbor/reinledger/environment/app/legacy/processors/ledger_proc.py",
+   "sha256": "38d137e7c1b08b69e3a177b9322c84273ffaa6f235578e1b653e02d4f93566d5"
+  },
+  {
+   "bytes": 1417,
+   "path": "harbor/reinledger/environment/app/legacy/processors/netd.py",
+   "sha256": "9b56461eae6a0a97fff02a2205463bd4104f1d1e9508fc37e468ff8aaa5b0273"
+  },
+  {
+   "bytes": 597,
+   "path": "harbor/reinledger/environment/app/legacy/processors/treatyd.py",
+   "sha256": "9af82be2d0bb0f2d2ab1d962a5dffaae5651cdc971f030f411c39289b7ae51bd"
+  },
+  {
+   "bytes": 241,
+   "path": "harbor/reinledger/environment/app/reinledger/__init__.py",
+   "sha256": "f82a343fb9fbb0f32d401be06f3710c4a8ac7c3c19f769d9d3cdf78da74cef7a"
+  },
+  {
+   "bytes": 15077,
+   "path": "harbor/reinledger/environment/app/seed/gen_seed.py",
+   "sha256": "bf3f1981218a1c29bb874b7bd41a33363c387adf9c3983c3eaa516590165398a"
+  },
+  {
+   "bytes": 14557,
+   "path": "harbor/reinledger/environment/app/seed/seed.json",
+   "sha256": "c9298872648e50ad7bcbd3079880ca9125bae78051ad777a6645a8ec8028853e"
+  },
+  {
+   "bytes": 404,
+   "path": "harbor/reinledger/environment/app/tools/reinlib.py",
+   "sha256": "4d401af8e97c4382e902adbf30c67fbc29797034dbcb6b2981ee597b57376827"
+  },
+  {
+   "bytes": 2263,
+   "path": "harbor/reinledger/environment/app/tools/selfcheck.py",
+   "sha256": "c06bb13d7137dcea1cef373464d93dd973e75ce33a36c4041c6cfa8887b97003"
+  },
+  {
+   "bytes": 400,
+   "path": "harbor/reinledger/solution/reinledger_ref/__init__.py",
+   "sha256": "b97029a0201fd85198a1ecf05d9bedb83b294b100c96c5ac09b9085ab0cddf3f"
+  },
+  {
+   "bytes": 4168,
+   "path": "harbor/reinledger/solution/reinledger_ref/batch.py",
+   "sha256": "63f9123cecbb534d69958f7d574c64ba07cdbd693c49a922350d6a60921412c4"
+  },
+  {
+   "bytes": 2248,
+   "path": "harbor/reinledger/solution/reinledger_ref/claims.py",
+   "sha256": "b595cc8104766299d033330848c7d3549dda090ae7fb3ca427529729496678c5"
+  },
+  {
+   "bytes": 419,
+   "path": "harbor/reinledger/solution/reinledger_ref/common.py",
+   "sha256": "6e8da3e11aa4443e536a329efdc436a4e93fb2ee67b8f5de28b792550d689fdb"
+  },
+  {
+   "bytes": 4469,
+   "path": "harbor/reinledger/solution/reinledger_ref/dispute.py",
+   "sha256": "c206763fb1d0e6f9247421d6134df35feb5503c898d10c54291d48645c9cde38"
+  },
+  {
+   "bytes": 11757,
+   "path": "harbor/reinledger/solution/reinledger_ref/migration.py",
+   "sha256": "07920f552b44ac9d60a7ff9f59840720cae674b45fb2491f734aadbcbcdfb211"
+  },
+  {
+   "bytes": 1136,
+   "path": "harbor/reinledger/solution/reinledger_ref/net.py",
+   "sha256": "46567cbaacb736dc785932578126ff9a7e3687aedacd03350b60a1ff26885933"
+  },
+  {
+   "bytes": 1070,
+   "path": "harbor/reinledger/solution/reinledger_ref/orgs.py",
+   "sha256": "e53e07626d6bb6a963ced88fda0678eac718f6504440e4a0396526692d476771"
+  },
+  {
+   "bytes": 2008,
+   "path": "harbor/reinledger/solution/reinledger_ref/recon.py",
+   "sha256": "4c31e93cd7ea6e28f18d3f6cf90e70c74665191d7cb3ff8e948458176a408698"
+  },
+  {
+   "bytes": 2283,
+   "path": "harbor/reinledger/solution/reinledger_ref/reserve.py",
+   "sha256": "d1b9ca126a199a04148754944d8aa2a3149d675e4340b7d165d82846b3065f7b"
+  },
+  {
+   "bytes": 1358,
+   "path": "harbor/reinledger/solution/reinledger_ref/share.py",
+   "sha256": "77e5d8764c3e8cbfafd5ed177f9631dbc5af6bc40ccc1f59a8822409c3400ba3"
+  },
+  {
+   "bytes": 3617,
+   "path": "harbor/reinledger/solution/reinledger_ref/treaty.py",
+   "sha256": "392cdd993b27cc3cd8b2fbb2551604b79f46581e0732a29fa551c6da08312018"
+  },
+  {
+   "bytes": 426,
+   "path": "harbor/reinledger/solution/solve.sh",
+   "sha256": "c3933f693c15908f434b8abe4e225cd07e02e34d9ce0d6c63275982306eae49c"
+  },
+  {
+   "bytes": 1842,
+   "path": "harbor/reinledger/tests/run_suites.py",
+   "sha256": "17991f745dcec67c0a722a04b342287222a87bdc621a10fcbc60c5c27a19cebd"
+  },
+  {
+   "bytes": 594,
+   "path": "harbor/reinledger/tests/test.sh",
+   "sha256": "69c4999e604513c68473370c25c669ca581cc22bc0e9b7defba56e89dc4ade71"
+  },
+  {
+   "bytes": 37226,
+   "path": "harbor/reinledger/tests/test_reinledger.py",
+   "sha256": "2365f6e6e54af9141ac798e7296d4da98e40a4f43c58c685e1791230f814285e"
+  }
+ ],
+ "format": "REIN-SBOM-1.0",
+ "generated_utc": "2026-12-28T09:41:48.336113+00:00",
+ "project": {
+  "license": "Apache-2.0",
+  "name": "reinledger-benchmark",
+  "seed": 20261228,
+  "spdx": "Apache-2.0",
+  "version": "1.0.0"
+ }
+}

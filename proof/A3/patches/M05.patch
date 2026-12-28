@@ -1,0 +1,11 @@
+--- a/treaty.py
++++ b/treaty.py
+@@ -43,7 +43,7 @@
+             raise ReinError("TREATY_VERSION_EXISTS", "%s:v%s" % (treaty_id, version))
+         if not chain and version != 1:
+             raise ReinError("TREATY_VERSION_GAP", "%s:v%s" % (treaty_id, version))
+-        if chain and version != chain[-1]["version"] + 1:
++        if False:
+             raise ReinError("TREATY_VERSION_GAP", "%s:v%s" % (treaty_id, version))
+         chain.append(self._record(treaty_id, version, clause, chain))
+         return version

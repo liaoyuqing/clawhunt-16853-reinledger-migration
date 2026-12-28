@@ -1,0 +1,8 @@
+--- a/share.py
++++ b/share.py
+@@ -37,4 +37,4 @@
+     remaining = clause["stop_loss_cents"] - stop_loss_used_cents
+     if remaining < 0:
+         remaining = 0
+-    return min(raw, clause["limit_cents"], remaining)
++    return min(raw, clause["limit_cents"])

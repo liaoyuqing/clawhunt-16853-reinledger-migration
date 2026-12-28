@@ -1,0 +1,11 @@
+{
+ "blocked": 10,
+ "gate": "A5",
+ "generated_utc": "2026-12-28T09:50:01.838498+00:00",
+ "ok": true,
+ "probes": 10,
+ "probes_sha256": "c77114556ddcfd36532c2bfe4629e11f936a60bf39c39a4c0722c068168d9248",
+ "records": 3,
+ "seal_sha256": "94f50cf7da84fa4b12cfcf24ea70b3ef626798f0b86f79deee3b5122a5ea1e26",
+ "trial_sha256": "1355db0aa39cae532a25acf2dc46156092bd3b23d0c70ae0919e896c7c4846b2"
+}

@@ -1,0 +1,11 @@
+--- a/recon.py
++++ b/recon.py
+@@ -30,7 +30,7 @@
+             matched += 1
+             continue
+         if pv is not None and lv is not None and bv is None:
+-            kind = "MISSING_BANK"
++            kind = "INCOMPLETE"
+         elif pv is not None and bv is not None and lv is None:
+             kind = "MISSING_LEDGER"
+         elif lv is not None and bv is not None and pv is None:

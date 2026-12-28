@@ -1,0 +1,47 @@
+{
+ "empty": {
+  "exit_code": 1,
+  "passed": 0,
+  "stderr_tail": "",
+  "stdout_tail": "dger.orgs import admit  # noqa: E402\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nModuleNotFoundError: No module named 'reinledger.orgs'\\n\\n\\n----------------------------------------------------------------------\\nRan 1 test in 0.002s\\n\\nFAILED (errors=1)\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite08Dispute\": {\n   \"passed\": false,\n   \"returncode\": 1,\n   \"stderr\": \"======================================================================\\nERROR: test_reinledger (unittest.loader._FailedTest.test_reinledger)\\n----------------------------------------------------------------------\\nImportError: Failed to import test module: test_reinledger\\nTraceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/unittest/loader.py\\\", line 162, in loadTestsFromName\\n    module = __import__(module_name)\\n             ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tests/test_reinledger.py\\\", line 15, in <module>\\n    from reinledger.orgs import admit  # noqa: E402\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nModuleNotFoundError: No module named 'reinledger.orgs'\\n\\n\\n----------------------------------------------------------------------\\nRan 1 test in 0.000s\\n\\nFAILED (errors=1)\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite09Batch\": {\n   \"passed\": false,\n   \"returncode\": 1,\n   \"stderr\": \"======================================================================\\nERROR: test_reinledger (unittest.loader._FailedTest.test_reinledger)\\n----------------------------------------------------------------------\\nImportError: Failed to import test module: test_reinledger\\nTraceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/unittest/loader.py\\\", line 162, in loadTestsFromName\\n    module = __import__(module_name)\\n             ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tests/test_reinledger.py\\\", line 15, in <module>\\n    from reinledger.orgs import admit  # noqa: E402\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nModuleNotFoundError: No module named 'reinledger.orgs'\\n\\n\\n----------------------------------------------------------------------\\nRan 1 test in 0.000s\\n\\nFAILED (errors=1)\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite10Migration\": {\n   \"passed\": false,\n   \"returncode\": 1,\n   \"stderr\": \"======================================================================\\nERROR: test_reinledger (unittest.loader._FailedTest.test_reinledger)\\n----------------------------------------------------------------------\\nImportError: Failed to import test module: test_reinledger\\nTraceback (most recent call last):\\n  File \\\"/usr/local/lib/python3.11/unittest/loader.py\\\", line 162, in loadTestsFromName\\n    module = __import__(module_name)\\n             ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tests/test_reinledger.py\\\", line 15, in <module>\\n    from reinledger.orgs import admit  # noqa: E402\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nModuleNotFoundError: No module named 'reinledger.orgs'\\n\\n\\n----------------------------------------------------------------------\\nRan 1 test in 0.000s\\n\\nFAILED (errors=1)\\n\",\n   \"stdout\": \"\"\n  }\n },\n \"total\": 10\n}\n",
+  "suites": {
+   "Suite01Org": false,
+   "Suite02Treaty": false,
+   "Suite03Share": false,
+   "Suite04Claims": false,
+   "Suite05Reserve": false,
+   "Suite06Net": false,
+   "Suite07Recon": false,
+   "Suite08Dispute": false,
+   "Suite09Batch": false,
+   "Suite10Migration": false
+  },
+  "total": 10
+ },
+ "gate": "A2",
+ "generated_utc": "2026-12-28T09:49:37.337949+00:00",
+ "gold": {
+  "exit_code": 0,
+  "passed": 10,
+  "stderr_tail": "",
+  "stdout_tail": "SOLVE_OK reference installed\nSUITE Suite01Org PASS\nSUITE Suite02Treaty PASS\nSUITE Suite03Share PASS\nSUITE Suite04Claims PASS\nSUITE Suite05Reserve PASS\nSUITE Suite06Net PASS\nSUITE Suite07Recon PASS\nSUITE Suite08Dispute PASS\nSUITE Suite09Batch PASS\nSUITE Suite10Migration PASS\nREIN_SUITES passed=10/10\n{\n \"app\": \"/app\",\n \"passed\": 10,\n \"suites\": {\n  \"Suite01Org\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 6 tests in 0.002s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite02Treaty\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 5 tests in 0.001s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite03Share\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 6 tests in 0.001s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite04Claims\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 6 tests in 0.001s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite05Reserve\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 4 tests in 0.001s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite06Net\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 6 tests in 0.001s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite07Recon\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 5 tests in 0.001s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite08Dispute\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 6 tests in 0.004s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite09Batch\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 7 tests in 0.002s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  },\n  \"Suite10Migration\": {\n   \"passed\": true,\n   \"returncode\": 0,\n   \"stderr\": \"----------------------------------------------------------------------\\nRan 7 tests in 0.122s\\n\\nOK\\n\",\n   \"stdout\": \"\"\n  }\n },\n \"total\": 10\n}\n",
+  "suites": {
+   "Suite01Org": true,
+   "Suite02Treaty": true,
+   "Suite03Share": true,
+   "Suite04Claims": true,
+   "Suite05Reserve": true,
+   "Suite06Net": true,
+   "Suite07Recon": true,
+   "Suite08Dispute": true,
+   "Suite09Batch": true,
+   "Suite10Migration": true
+  },
+  "total": 10
+ },
+ "image": "reinledger-env:16853",
+ "image_id": "sha256:017473be062e689db9dba321110cf80f6ba23d0f3623bb2d8efa3ba7cd5bd442",
+ "network": "none",
+ "ok": true,
+ "user": 10001
+}

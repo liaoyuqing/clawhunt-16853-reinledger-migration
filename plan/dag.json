@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "legacy-freeze",
+      "station": "旧站冻结",
+      "summary": "冻结 Sawtooth 快照：校验 55 条状态哈希链与 Merkle 根，确认 seed 20261228 与旧链只读基线。",
+      "verify": "python3 rein/milestones/m01_legacy_freeze.py",
+      "pass_line": "M01_OK",
+      "evidence": "proof/A4/checks/m01_legacy_freeze.json"
+    },
+    {
+      "id": "org",
+      "station": "组织准入",
+      "summary": "按组织证书、角色矩阵与条约分区校验分出/分入/经纪/仲裁方准入矩阵。",
+      "verify": "python3 rein/milestones/m02_org.py",
+      "pass_line": "M02_OK",
+      "evidence": "proof/A4/checks/m02_org.json"
+    },
+    {
+      "id": "treaty",
+      "station": "条约条款版本",
+      "summary": "将种子条约按版本冻结为 append-only 条款链，校验版本连续与旧版不可变。",
+      "verify": "python3 rein/milestones/m03_treaty.py",
+      "pass_line": "M03_OK",
+      "evidence": "proof/A4/checks/m03_treaty.json"
+    },
+    {
+      "id": "claims",
+      "station": "赔案登记与状态",
+      "summary": "登记 10 笔赔案，校验报案号唯一与状态机只许前进。",
+      "verify": "python3 rein/milestones/m04_claims.py",
+      "pass_line": "M04_OK",
+      "evidence": "proof/A4/checks/m04_claims.json"
+    },
+    {
+      "id": "recovery",
+      "station": "摊回与凭证升级",
+      "summary": "按条款份额/限额/起赔点计算摊回，核对 13 张凭证的确认状态与合计。",
+      "verify": "python3 rein/milestones/m05_recovery.py",
+      "pass_line": "M05_OK",
+      "evidence": "proof/A4/checks/m05_recovery.json"
+    },
+    {
+      "id": "net",
+      "station": "净额抵销",
+      "summary": "按摊回−费用−欠款−保证金计算每条约净额，校验符号与舍入。",
+      "verify": "python3 rein/milestones/m06_net.py",
+      "pass_line": "M06_OK",
+      "evidence": "proof/A4/checks/m06_net.json"
+    },
+    {
+      "id": "recon",
+      "station": "三单对账",
+      "summary": "保单明细/账本/银行流水三单对账，差异按类型挂账留痕。",
+      "verify": "python3 rein/milestones/m07_recon.py",
+      "pass_line": "M07_OK",
+      "evidence": "proof/A4/checks/m07_recon.json"
+    },
+    {
+      "id": "dispute",
+      "station": "争议冻结与仲裁改判",
+      "summary": "打开争议冻结摊回、仲裁改判并解冻，校验全链存证与篡改检测。",
+      "verify": "python3 rein/milestones/m08_dispute.py",
+      "pass_line": "M08_OK",
+      "evidence": "proof/A4/checks/m08_dispute.json"
+    },
+    {
+      "id": "audit",
+      "station": "判分与审计复核",
+      "summary": "汇总 A2 判分、A3 34 变异、A5 10 探测的实跑证据并计算证据摘要。",
+      "verify": "python3 rein/milestones/m09_audit.py",
+      "pass_line": "M09_OK",
+      "evidence": "proof/A4/checks/m09_audit.json"
+    },
+    {
+      "id": "cutover",
+      "station": "割接迁移",
+      "summary": "Sawtooth→Corda 逐笔映射、逐笔余额校验、双跑对账、旧链只读与 Kotlin 产物。",
+      "verify": "python3 rein/milestones/m10_cutover.py",
+      "pass_line": "M10_OK",
+      "evidence": "proof/A4/checks/m10_cutover.json"
+    }
+  ],
+  "edges": [
+    [
+      "legacy-freeze",
+      "org"
+    ],
+    [
+      "legacy-freeze",
+      "treaty"
+    ],
+    [
+      "org",
+      "treaty"
+    ],
+    [
+      "org",
+      "claims"
+    ],
+    [
+      "treaty",
+      "claims"
+    ],
+    [
+      "treaty",
+      "recovery"
+    ],
+    [
+      "claims",
+      "recovery"
+    ],
+    [
+      "recovery",
+      "net"
+    ],
+    [
+      "net",
+      "recon"
+    ],
+    [
+      "org",
+      "dispute"
+    ],
+    [
+      "recovery",
+      "dispute"
+    ],
+    [
+      "recon",
+      "audit"
+    ],
+    [
+      "dispute",
+      "audit"
+    ],
+    [
+      "recovery",
+      "cutover"
+    ],
+    [
+      "net",
+      "cutover"
+    ],
+    [
+      "recon",
+      "cutover"
+    ],
+    [
+      "audit",
+      "cutover"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/reserve.py
++++ b/reserve.py
+@@ -13,7 +13,7 @@
+     if not _is_int(age_days) or age_days < 0:
+         raise ReinError("RESERVE_BAD_AGE", str(age_days))
+     for limit, bps in AGING_SCHEDULE:
+-        if age_days <= limit:
++        if age_days < limit:
+             return bps
+     return DEFAULT_BPS
+ 

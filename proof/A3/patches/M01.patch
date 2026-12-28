@@ -1,0 +1,11 @@
+--- a/orgs.py
++++ b/orgs.py
+@@ -13,7 +13,7 @@
+     org = registry.get(org_id)
+     if org is None:
+         raise ReinError("ORG_UNKNOWN", org_id)
+-    if org.get("status") != "active":
++    if False:
+         raise ReinError("ORG_INACTIVE", org_id)
+     if action not in ROLE_ACTIONS.get(org.get("role"), set()):
+         raise ReinError("ORG_ROLE_DENIED", "%s:%s" % (org_id, action))

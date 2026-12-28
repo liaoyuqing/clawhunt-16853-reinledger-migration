@@ -1,0 +1,11 @@
+--- a/recon.py
++++ b/recon.py
+@@ -26,7 +26,7 @@
+         pv = policy.get(key)
+         lv = ledger.get(key)
+         bv = bank.get(key)
+-        if pv is not None and lv is not None and bv is not None and pv == lv == bv:
++        if pv is not None and lv is not None and bv is not None and (pv == lv or lv == bv):
+             matched += 1
+             continue
+         if pv is not None and lv is not None and bv is None:

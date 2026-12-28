@@ -1,0 +1,57 @@
+FROM_LINE: FROM python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254
+BUILD rc=0
+
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.06kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254
+#2 DONE 2.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 105B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254 0.3s done
+#5 DONE 0.4s
+
+#4 [internal] load build context
+#4 transferring context: 96.45kB 0.1s done
+#4 DONE 0.2s
+
+#6 [2/5] RUN groupadd --gid 10001 rein     && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin rein
+#6 CACHED
+
+#7 [3/5] WORKDIR /app
+#7 CACHED
+
+#8 [4/5] COPY app/ /app/
+#8 CACHED
+
+#9 [5/5] RUN chmod +x /app/tools/selfcheck.py     && find /app -name "__pycache__" -type d -prune -exec rm -rf {} +     && chown -R 10001:10001 /app     && chmod -R a-w /app/legacy /app/seed /app/corda /app/tools
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:00d2c65d680c76fcb11304a1a6532334b5386c03eb34c971c7a46fd2cdd302aa done
+#10 exporting config sha256:e05d02ebcc5daf70d1a67324653e39231351a31096d679a402ff07cf8afbef1c done
+#10 exporting attestation manifest sha256:b033ffac91653ae1d5626cd31e18ade1af5b7ab87ef9542f22b4c5d87c36d769 0.1s done
+#10 exporting manifest list sha256:017473be062e689db9dba321110cf80f6ba23d0f3623bb2d8efa3ba7cd5bd442
+#10 exporting manifest list sha256:017473be062e689db9dba321110cf80f6ba23d0f3623bb2d8efa3ba7cd5bd442 0.0s done
+#10 naming to docker.io/library/reinledger-env:16853 0.0s done
+#10 unpacking to docker.io/library/reinledger-env:16853 0.0s done
+#10 DONE 0.9s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/wox08sos6wpssh7if471rn8kx
+
+BOOT 1 rc=0 stdout=BOOT_SELFCHECK {"egress": "off", "files": 15, "legacy_hash": "dba2b7afb8aa7a12e64009038209d7ca630801c4c593205b5cf209558c54c46c", "legacy_txs": 55, "replay_ok": true, "seed": 20261228, "seed_hash": "a4f3d286c41d8cd018870fafd180a667c30ee432de52c4c5e4615c6c662b5b8d", "synthetic": true, "tree_digest": "9db85ff3a72f3cd2e767ebf703b12d575186b43b5f215004d86c0f2b27f1a800", "uid": 10001} stderr=
+BOOT 2 rc=0 stdout=BOOT_SELFCHECK {"egress": "off", "files": 15, "legacy_hash": "dba2b7afb8aa7a12e64009038209d7ca630801c4c593205b5cf209558c54c46c", "legacy_txs": 55, "replay_ok": true, "seed": 20261228, "seed_hash": "a4f3d286c41d8cd018870fafd180a667c30ee432de52c4c5e4615c6c662b5b8d", "synthetic": true, "tree_digest": "9db85ff3a72f3cd2e767ebf703b12d575186b43b5f215004d86c0f2b27f1a800", "uid": 10001} stderr=
+BOOT 3 rc=0 stdout=BOOT_SELFCHECK {"egress": "off", "files": 15, "legacy_hash": "dba2b7afb8aa7a12e64009038209d7ca630801c4c593205b5cf209558c54c46c", "legacy_txs": 55, "replay_ok": true, "seed": 20261228, "seed_hash": "a4f3d286c41d8cd018870fafd180a667c30ee432de52c4c5e4615c6c662b5b8d", "synthetic": true, "tree_digest": "9db85ff3a72f3cd2e767ebf703b12d575186b43b5f215004d86c0f2b27f1a800", "uid": 10001} stderr=
+VERDICT ok=True tree_digest=9db85ff3a72f3cd2e767ebf703b12d575186b43b5f215004d86c0f2b27f1a800

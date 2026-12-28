@@ -1,0 +1,10 @@
+{
+ "audit_files_sha256": "60c2edd4f4f137e11f5632b322972ab59e0e4c119a3e944f02d66ac5cec567e0",
+ "mutants_caught": 34,
+ "mutants_valid": 34,
+ "ok": true,
+ "probes": 10,
+ "probes_blocked": 10,
+ "trial_records": 3,
+ "verdict_ok": true
+}

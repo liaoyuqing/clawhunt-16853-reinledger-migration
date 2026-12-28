@@ -1,0 +1,35 @@
+mutant	suite	file	status	exit_code	elapsed_sec	note
+M01	Suite01Org	orgs.py	caught	1	0.7468	org status check removed
+M02	Suite01Org	orgs.py	caught	1	0.6947	treaty partition check removed
+M03	Suite01Org	orgs.py	caught	1	0.7175	certificate expiry boundary becomes exclusive
+M04	Suite02Treaty	treaty.py	caught	1	0.9903	amend mutates previous clause in place
+M05	Suite02Treaty	treaty.py	caught	1	1.4717	version gap accepted
+M06	Suite02Treaty	treaty.py	caught	1	0.669	unknown amendment field accepted
+M07	Suite03Share	share.py	caught	1	1.6339	premium share floors instead of half-up
+M08	Suite03Share	share.py	caught	1	0.5446	attachment not subtracted
+M09	Suite03Share	share.py	caught	1	0.6874	aggregate stop-loss cap ignored
+M10	Suite03Share	share.py	caught	1	1.2533	share bps range validation removed
+M11	Suite04Claims	claims.py	caught	1	0.9331	duplicate report number accepted
+M12	Suite04Claims	claims.py	caught	1	4.6518	forward state skip allowed
+M13	Suite04Claims	claims.py	caught	1	1.5143	backward state transition allowed
+M14	Suite05Reserve	reserve.py	caught	1	1.8043	aging bucket boundary shifted
+M15	Suite05Reserve	reserve.py	caught	1	0.6579	off-chain vouchers counted
+M16	Suite05Reserve	reserve.py	caught	1	1.1965	exact full reversal rejected
+M17	Suite06Net	net.py	caught	1	1.4379	fee rounded up instead of down
+M18	Suite06Net	net.py	caught	1	1.3708	deposit sign flipped
+M19	Suite06Net	net.py	caught	1	6.196	nil net reported as receivable
+M20	Suite07Recon	recon.py	caught	1	2.2976	duplicate reconciliation keys accepted
+M21	Suite07Recon	recon.py	caught	1	1.259	matched condition loosened to two-way agreement
+M22	Suite07Recon	recon.py	caught	1	1.2387	missing bank classified as incomplete
+M23	Suite07Recon	recon.py	caught	1	3.4013	parked amount sign reversed
+M24	Suite08Dispute	dispute.py	caught	1	1.15	frozen recovery may settle
+M25	Suite08Dispute	dispute.py	caught	1	0.7419	second arbitration award allowed
+M26	Suite08Dispute	dispute.py	caught	1	1.0945	evidence hash check disabled
+M27	Suite09Batch	batch.py	caught	1	1.2897	idempotent replay branch disabled
+M28	Suite09Batch	batch.py	caught	1	1.2789	batch conflict raise turned into pass
+M29	Suite09Batch	batch.py	caught	1	1.0112	deep reorg rollback allowed
+M30	Suite09Batch	batch.py	caught	1	0.6925	rolled-back batch ids stay applied
+M31	Suite10Migration	common.py	caught	1	0.9462	camelCase conversion loses capitalisation
+M32	Suite10Migration	migration.py	caught	1	0.6626	voucher signature verification skipped
+M33	Suite10Migration	migration.py	caught	1	0.7258	negative intermediate balance not reported
+M34	Suite10Migration	migration.py	caught	1	0.6218	dual-run migrated side reduced to legacy results

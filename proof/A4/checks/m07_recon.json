@@ -1,0 +1,31 @@
+{
+ "differences": [
+  {
+   "bank_cents": 849000,
+   "key": "PAY-0002",
+   "kind": "BANK_DIFF",
+   "ledger_cents": 850000,
+   "parked_cents": 1000,
+   "policy_cents": 850000
+  },
+  {
+   "bank_cents": 480000,
+   "key": "PAY-0007",
+   "kind": "BANK_DIFF",
+   "ledger_cents": 500000,
+   "parked_cents": 20000,
+   "policy_cents": 500000
+  },
+  {
+   "bank_cents": null,
+   "key": "PAY-0008",
+   "kind": "MISSING_BANK",
+   "ledger_cents": 219000,
+   "parked_cents": 220000,
+   "policy_cents": 220000
+  }
+ ],
+ "matched": 7,
+ "ok": true,
+ "parked_cents": 241000
+}
