@@ -35,7 +35,7 @@ THIRD_PARTY.md, LICENSE, NOTICE   第三方清单与 Apache-2.0 授权
 ## 2. 环境与快速复现
 
 - 运行时：Python 3.11+ 标准库（无第三方 pip 依赖）；容器基础镜像 `python:3.11-slim-bookworm@sha256:239247b4474bd06f64928957080b8b3f0e6b889288c1d1c9cbe77ad489628254`。
-- 本机（有 Docker、Python 3.11）：依次运行下列命令（在仓库根目录）。不联网、不连接任何数据库/外部服务。
+- 本机（有 Docker、Python 3.11）：依次运行下列命令（在仓库根目录）。不联网、不连接任何数据库/外部服务。Windows 下使用 `python`/`py`；Linux/macOS 可用 `sh harbor/reinjudge` 等包装脚本调用。
 
 ```text
 python3 rein/coldboot.py --root .          # 构建镜像并非 root、断网、只读根文件系统冷启 3 次

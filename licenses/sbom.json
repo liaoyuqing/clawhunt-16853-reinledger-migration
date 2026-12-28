@@ -14,7 +14,7 @@
    "license": "PSF-2.0",
    "name": "Python",
    "scope": "base-image-runtime",
-   "sha256": "inside-base-image",
+   "sha256": "22e747b1e8a04719d4af2094133a0479b33728d2e4d03ab01539064dc6f45cfb",
    "source": "https://www.python.org/",
    "version": "3.11.18"
   },
@@ -23,7 +23,7 @@
    "license": "Public-Domain",
    "name": "SQLite",
    "scope": "base-image-runtime",
-   "sha256": "inside-base-image",
+   "sha256": "2e6eef9a727f081f0d453b4e5e6cbd8b9ef8b6f86cbf7681cbad444d3b0b55c8",
    "source": "https://www.sqlite.org/",
    "version": "3.40.1"
   },
@@ -223,7 +223,7 @@
   }
  ],
  "format": "REIN-SBOM-1.0",
- "generated_utc": "2026-12-28T09:41:48.336113+00:00",
+ "generated_utc": "2026-12-28T10:00:30.142713+00:00",
  "project": {
   "license": "Apache-2.0",
   "name": "reinledger-benchmark",
